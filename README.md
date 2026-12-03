@@ -97,9 +97,10 @@ record the notes quote; `MINTERP_RUNS=runs` writes there.
 The notes, this page and the code they link are also a website:
 [changkun.de/minterp](https://changkun.de/minterp/). It is built from this
 repository as it is, with nothing written for the site but
-[`book.config.ts`](book.config.ts). The engine, bookkit, also builds the
-author's books and is not public yet, so `make site` needs a checkout of it
-beside this one.
+[`book.config.ts`](book.config.ts). The engine,
+[bookkit](https://github.com/changkun/bookkit), also builds the author's
+books; `make site` needs a checkout of it beside this one (`../bookkit`, at
+the commit `book.config.ts` names, with `npm ci` run in it).
 
 ## License
 
