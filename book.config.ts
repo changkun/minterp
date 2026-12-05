@@ -7,7 +7,7 @@
 import { defineBook } from "bookkit/config.ts";
 
 export default defineBook({
-  bookkit: "76a1167478c32ab2b30df98d5a86a27bf20d8916",
+  bookkit: "e201417dd20fb85e03b1f581004f4d21bc353d7f",
   title: "Interpretability by Hand",
   subtitle: "On a Model You Can Train",
   author: "Changkun Ou",
