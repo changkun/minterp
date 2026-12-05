@@ -38,7 +38,7 @@ export default defineBook({
       { label: "1", title: "Scalable Oversight", url: "https://changkun.de/scalable-oversight/" },
       { label: "2", title: "AI Alignment", url: "https://changkun.de/alignbook/" },
       { label: "3", title: "Interpretability by Hand", current: true },
-      { label: "+", title: "A Language Model from Scratch", url: "https://minllm.latere.site/" },
+      { label: "+", title: "A Language Model from Scratch", url: "https://changkun.de/minllm/" },
     ],
   },
 });
