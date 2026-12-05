@@ -8,8 +8,8 @@ import { defineBook } from "bookkit/config.ts";
 
 export default defineBook({
   bookkit: "76a1167478c32ab2b30df98d5a86a27bf20d8916",
-  title: "minterp",
-  subtitle: "Interpretability by hand, on a model you can train",
+  title: "Interpretability by Hand",
+  subtitle: "On a Model You Can Train",
   author: "Changkun Ou",
   repo: "https://github.com/changkun/minterp",
   url: "https://changkun.de/minterp/",
@@ -37,8 +37,8 @@ export default defineBook({
     items: [
       { label: "1", title: "Scalable Oversight", url: "https://changkun.de/scalable-oversight/" },
       { label: "2", title: "AI Alignment", url: "https://changkun.de/alignbook/" },
-      { label: "3", title: "minterp", current: true },
-      { label: "+", title: "minllm", url: "https://minllm.latere.site/" },
+      { label: "3", title: "Interpretability by Hand", current: true },
+      { label: "+", title: "A Language Model from Scratch", url: "https://minllm.latere.site/" },
     ],
   },
 });
