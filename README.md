@@ -1,4 +1,6 @@
-# minterp
+# Interpretability by Hand
+
+On a Model You Can Train
 
 A minimal walk through interpretability, on a language model small enough to
 train on a laptop and written to be read. It takes one thing the model does
@@ -6,20 +8,21 @@ and follows it through the methods people use to look inside a network:
 reading activations, probes, patching, circuits, sparse autoencoders and
 steering.
 
-The model is the story model that [minllm](https://github.com/changkun/minllm)
-trains in twenty minutes: 8 blocks, 6 heads in each, 14 million parameters.
-Given
+The model is the story model of the companion book,
+[A Language Model from Scratch](https://github.com/changkun/minllm), whose
+code, minllm, trains it in twenty minutes: 8 blocks, 6 heads in each,
+14 million parameters. Given
 
     One day, Lily and Tom were playing in the garden. Lily said hello to
 
 it holds " Tom" by far the likeliest next word. Nobody wrote a rule for
-that. The question of this
-repository is how the model does it, and the steps ask it in an order: each
-one can support a stronger claim than the one before, and needs what the one
-before found.
+that. The question of this book is how the model does it, and the steps ask
+it in an order: each one can support a stronger claim than the one before,
+and needs what the one before found.
 
 The only machine learning dependency is PyTorch. Hooks, probes, patching
-and the autoencoder are written here, a few hundred lines per step.
+and the autoencoder are written here, in the package minterp, a few hundred
+lines per step.
 minllm supplies the model code and the tokenizer, and nothing in it is
 changed: every look inside goes through hooks. Step 9 runs one library
 beside this code, laid over the project for a single command.
