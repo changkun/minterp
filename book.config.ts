@@ -22,8 +22,8 @@ export default defineBook({
     zh: {
       content: "docs/zh",
       home: "README.zh.md",
-      title: "动手做可解释性",
-      subtitle: "用一个你自己能训练的模型",
+      title: "动手学可解释性",
+      subtitle: "拆解一个自己训练的语言模型",
     },
   },
   // A link from a note to a file of this repository becomes a page showing the
