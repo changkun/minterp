@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="326.152578pt" height="184.114156pt" viewBox="0 0 326.152578 184.114156" xmlns="http://www.w3.org/2000/svg" version="1.1"><style>@media (prefers-color-scheme: dark){[style*="fill: #1f2328"]{fill:#e6edf3 !important}[style*="stroke: #1f2328"]{stroke:#e6edf3 !important}[style*="fill: #656d76"]{fill:#9198a1 !important}[style*="stroke: #656d76"]{stroke:#9198a1 !important}[style*="fill: #d0d7de"]{fill:#3d444d !important}[style*="stroke: #d0d7de"]{stroke:#3d444d !important}[style*="fill: #0b6fb8"]{fill:#58b0f0 !important}[style*="stroke: #0b6fb8"]{stroke:#58b0f0 !important}[style*="fill: #c8500a"]{fill:#f0884a !important}[style*="stroke: #c8500a"]{stroke:#f0884a !important}[style*="fill: #0a8f68"]{fill:#3ccba0 !important}[style*="stroke: #0a8f68"]{stroke:#3ccba0 !important}}</style>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 184.11 
+L 326.15 184.11 
+L 326.15 0 
+L 0 0 
+L 0 184.11 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 41.04 149.90 
+L 308.88 149.90 
+L 308.88 5.76 
+L 41.04 5.76 
+L 41.04 149.90 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m83b69a2e76" d="M 0 0 
+L 0 3.5 
+" style="stroke: #656d76; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m83b69a2e76" x="53.798114" y="149.904" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="53.798114" y="163.654" transform="rotate(-0 53.798114 163.654)">0.01%</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m83b69a2e76" x="117.569542" y="149.904" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="117.569542" y="163.654" transform="rotate(-0 117.569542 163.654)">0.1%</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m83b69a2e76" x="181.340971" y="149.904" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="181.340971" y="163.654" transform="rotate(-0 181.340971 163.654)">1%</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m83b69a2e76" x="245.1124" y="149.904" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="245.1124" y="163.654" transform="rotate(-0 245.1124 163.654)">10%</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m83b69a2e76" x="308.883828" y="149.904" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="308.883828" y="163.654" transform="rotate(-0 308.883828 163.654)">100%</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="174.963828" y="176.824859" transform="rotate(-0 174.963828 176.824859)">潜变量在这一比例的 token 上激活</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6">
+      <defs>
+       <path id="m53b456882d" d="M 0 0 
+L -3.5 0 
+" style="stroke: #656d76; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m53b456882d" x="41.043828" y="143.352" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #1f2328" x="34.043828" y="146.727" transform="rotate(-0 34.043828 146.727)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m53b456882d" x="41.043828" y="115.381883" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #1f2328" x="34.043828" y="118.756883" transform="rotate(-0 34.043828 118.756883)">200</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m53b456882d" x="41.043828" y="87.411765" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #1f2328" x="34.043828" y="90.786765" transform="rotate(-0 34.043828 90.786765)">400</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m53b456882d" x="41.043828" y="59.441648" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #1f2328" x="34.043828" y="62.816648" transform="rotate(-0 34.043828 62.816648)">600</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m53b456882d" x="41.043828" y="31.47153" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #1f2328" x="34.043828" y="34.84653" transform="rotate(-0 34.043828 34.84653)">800</text>
+     </g>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="13.5" y="77.832" transform="rotate(-90 13.5 77.832)">潜变量个数</text>
+    </g>
+   </g>
+   <g id="line2d_11">
+    <path d="M -1 143.35 
+L 3.31 143.35 
+L 3.31 143.35 
+L 16.59 143.35 
+L 16.59 143.35 
+L 29.88 143.35 
+L 29.88 143.35 
+L 43.16 143.35 
+L 43.16 143.35 
+L 56.45 143.35 
+L 56.45 143.35 
+L 69.74 143.35 
+L 69.74 143.21 
+L 83.02 143.21 
+L 83.02 141.95 
+L 96.31 141.95 
+L 96.31 135.10 
+L 109.59 135.10 
+L 109.59 115.66 
+L 122.88 115.66 
+L 122.88 73.14 
+L 136.16 73.14 
+L 136.16 28.81 
+L 149.45 28.81 
+L 149.45 12.31 
+L 162.74 12.31 
+L 162.74 41.40 
+L 176.02 41.40 
+L 176.02 91.32 
+L 189.31 91.32 
+L 189.31 116.50 
+L 202.59 116.50 
+L 202.59 123.77 
+L 215.88 123.77 
+L 215.88 133.00 
+L 229.16 133.00 
+L 229.16 138.03 
+L 242.45 138.03 
+L 242.45 140.83 
+L 255.74 140.83 
+L 255.74 142.65 
+L 269.02 142.65 
+L 269.02 143.07 
+L 282.31 143.07 
+L 282.31 143.35 
+L 295.59 143.35 
+L 295.59 143.35 
+L 308.88 143.35 
+L 308.88 143.35 
+" clip-path="url(#p95e662de5a)" style="fill: none; stroke: #0b6fb8; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M -1 143.35 
+L 3.31 143.35 
+L 3.31 143.35 
+L 16.59 143.35 
+L 16.59 143.35 
+L 29.88 143.35 
+L 29.88 143.35 
+L 43.16 143.35 
+L 43.16 143.35 
+L 56.45 143.35 
+L 56.45 143.21 
+L 69.74 143.21 
+L 69.74 142.93 
+L 83.02 142.93 
+L 83.02 141.39 
+L 96.31 141.39 
+L 96.31 133.14 
+L 109.59 133.14 
+L 109.59 115.66 
+L 122.88 115.66 
+L 122.88 70.34 
+L 136.16 70.34 
+L 136.16 24.05 
+L 149.45 24.05 
+L 149.45 24.61 
+L 162.74 24.61 
+L 162.74 44.05 
+L 176.02 44.05 
+L 176.02 92.16 
+L 189.31 92.16 
+L 189.31 111.46 
+L 202.59 111.46 
+L 202.59 123.21 
+L 215.88 123.21 
+L 215.88 132.30 
+L 229.16 132.30 
+L 229.16 138.59 
+L 242.45 138.59 
+L 242.45 141.39 
+L 255.74 141.39 
+L 255.74 142.79 
+L 269.02 142.79 
+L 269.02 142.79 
+L 282.31 142.79 
+L 282.31 143.35 
+L 295.59 143.35 
+L 295.59 143.35 
+L 308.88 143.35 
+L 308.88 143.35 
+" clip-path="url(#p95e662de5a)" style="fill: none; stroke: #c8500a; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 41.04 149.90 
+L 41.04 5.76 
+" style="fill: none; stroke: #656d76; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 41.04 149.90 
+L 308.88 149.90 
+" style="fill: none; stroke: #656d76; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_13">
+     <path d="M 254.27 16.81 
+L 262.77 16.81 
+L 262.77 16.81 
+L 271.27 16.81 
+L 271.27 16.81 
+" style="fill: none; stroke: #0b6fb8; stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="278.076641" y="19.785" transform="rotate(-0 278.076641 19.785)">seed0</text>
+    </g>
+    <g id="line2d_14">
+     <path d="M 254.27 28.87 
+L 262.77 28.87 
+L 262.77 28.87 
+L 271.27 28.87 
+L 271.27 28.87 
+" style="fill: none; stroke: #c8500a; stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="278.076641" y="31.854336" transform="rotate(-0 278.076641 31.854336)">seed1</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p95e662de5a">
+   <rect x="41.043828" y="5.76" width="267.84" height="144.144"/>
+  </clipPath>
+ </defs>
+</svg>

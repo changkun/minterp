@@ -1,0 +1,1103 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="654.48pt" height="214.702pt" viewBox="0 0 654.48 214.702" xmlns="http://www.w3.org/2000/svg" version="1.1"><style>@media (prefers-color-scheme: dark){[style*="fill: #1f2328"]{fill:#e6edf3 !important}[style*="stroke: #1f2328"]{stroke:#e6edf3 !important}[style*="fill: #656d76"]{fill:#9198a1 !important}[style*="stroke: #656d76"]{stroke:#9198a1 !important}[style*="fill: #d0d7de"]{fill:#3d444d !important}[style*="stroke: #d0d7de"]{stroke:#3d444d !important}[style*="fill: #0b6fb8"]{fill:#58b0f0 !important}[style*="stroke: #0b6fb8"]{stroke:#58b0f0 !important}[style*="fill: #c8500a"]{fill:#f0884a !important}[style*="stroke: #c8500a"]{stroke:#f0884a !important}[style*="fill: #0a8f68"]{fill:#3ccba0 !important}[style*="stroke: #0a8f68"]{stroke:#3ccba0 !important}}</style>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 214.70 
+L 654.48 214.70 
+L 654.48 0 
+L 0 0 
+L 0 214.70 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 5.76 145.09 
+L 318.24 145.09 
+L 318.24 18.51 
+L 5.76 18.51 
+L 5.76 145.09 
+z
+" style="fill: none"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 44.63 145.09 
+L 44.63 18.51 
+" clip-path="url(#p6ad7b84743)" style="fill: none; stroke: #d0d7de; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_2">
+      <defs>
+       <path id="m83b69a2e76" d="M 0 0 
+L 0 3.5 
+" style="stroke: #656d76; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m83b69a2e76" x="44.631898" y="145.097969" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="44.631898" y="158.847969" transform="rotate(-0 44.631898 158.847969)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m83b69a2e76" x="93.096068" y="145.097969" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="93.096068" y="158.847969" transform="rotate(-0 93.096068 158.847969)">0.2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m83b69a2e76" x="141.560237" y="145.097969" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="141.560237" y="158.847969" transform="rotate(-0 141.560237 158.847969)">0.4</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m83b69a2e76" x="190.024406" y="145.097969" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="190.024406" y="158.847969" transform="rotate(-0 190.024406 158.847969)">0.6</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m83b69a2e76" x="238.488575" y="145.097969" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="238.488575" y="158.847969" transform="rotate(-0 238.488575 158.847969)">0.8</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m83b69a2e76" x="286.952744" y="145.097969" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="286.952744" y="158.847969" transform="rotate(-0 286.952744 158.847969)">1.0</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="162" y="171.990703" transform="rotate(-0 162 171.990703)">差距中随之而来的比例</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="line2d_8">
+    <path d="M 179.07 73.71 
+L 179.09 73.71 
+M 45.79 95.40 
+L 45.81 95.40 
+M 180.08 108.92 
+L 180.11 108.92 
+M 169.96 110.36 
+L 169.98 110.36 
+M 79.96 63.29 
+L 79.98 63.29 
+M 68.04 57.42 
+L 68.06 57.42 
+M 45.74 75.50 
+L 45.77 75.50 
+M 65.22 68.24 
+L 65.25 68.24 
+M 44.09 79.22 
+L 44.12 79.22 
+M 30.57 56.10 
+L 30.60 56.10 
+M 38.81 63.14 
+L 38.84 63.14 
+M 76.08 111.17 
+L 76.10 111.17 
+M 43.08 60.69 
+L 43.10 60.69 
+M 145.09 109.35 
+L 145.12 109.35 
+M 145.00 68.23 
+L 145.02 68.23 
+M 47.87 100.96 
+L 47.90 100.96 
+M 76.71 60.34 
+L 76.73 60.34 
+M 252.97 79.35 
+L 253.00 79.35 
+M 76.47 93.63 
+L 76.49 93.63 
+M 258.60 86.37 
+L 258.62 86.37 
+M 26.70 109.66 
+L 26.72 109.66 
+M 45.64 103.99 
+L 45.67 103.99 
+M 19.96 71.72 
+L 19.98 71.72 
+M 74.87 73.10 
+L 74.89 73.10 
+M 81.70 74.98 
+L 81.73 74.98 
+M 43.46 88.67 
+L 43.49 88.67 
+M 77.49 52.43 
+L 77.51 52.43 
+M 73.22 53.39 
+L 73.24 53.39 
+M 172.48 70.84 
+L 172.50 70.84 
+M 271.92 72.91 
+L 271.95 72.91 
+M 44.14 70.67 
+L 44.17 70.67 
+M 247.45 88.36 
+L 247.47 88.36 
+M 61.59 103.36 
+L 61.61 103.36 
+M 33.33 68.71 
+L 33.36 68.71 
+M 71.57 80.30 
+L 71.60 80.30 
+M 41.86 93.01 
+L 41.89 93.01 
+M 44.58 82.64 
+L 44.60 82.64 
+M 41.14 58.79 
+L 41.16 58.79 
+M 44.87 56.16 
+L 44.89 56.16 
+M 43.80 90.20 
+L 43.83 90.20 
+M 173.40 77.57 
+L 173.42 77.57 
+M 71.91 92.32 
+L 71.94 92.32 
+M 81.85 76.23 
+L 81.87 76.23 
+M 71.09 91.37 
+L 71.11 91.37 
+M 248.08 88.20 
+L 248.10 88.20 
+M 43.75 58.74 
+L 43.78 58.74 
+M 171.60 97.92 
+L 171.63 97.92 
+M 47.20 74.52 
+L 47.22 74.52 
+M 256.37 106.37 
+L 256.39 106.37 
+M 284.14 62.15 
+L 284.16 62.15 
+M 255.11 64.84 
+L 255.13 64.84 
+M 73.37 97.20 
+L 73.39 97.20 
+M 171.75 59.56 
+L 171.77 59.56 
+M 257.77 107.88 
+L 257.80 107.88 
+M 253.80 91.48 
+L 253.82 91.48 
+M 41.23 102.46 
+L 41.26 102.46 
+M 61.59 84.73 
+L 61.61 84.73 
+M 44.09 64.29 
+L 44.12 64.29 
+M 186.63 97.71 
+L 186.65 97.71 
+M 72.88 108.26 
+L 72.91 108.26 
+M 45.84 87.44 
+L 45.86 87.44 
+M 36.87 99.61 
+L 36.90 99.61 
+M 191.28 105.97 
+L 191.30 105.97 
+M 29.85 77.05 
+L 29.87 77.05 
+M 253.56 93.69 
+L 253.58 93.69 
+M 46.86 71.64 
+L 46.88 71.64 
+M 94.06 99.55 
+L 94.08 99.55 
+M 40.02 55.68 
+L 40.05 55.68 
+M 248.22 89.77 
+L 248.25 89.77 
+M 42.79 105.10 
+L 42.81 105.10 
+M 94.84 74.17 
+L 94.86 74.17 
+M 71.52 56.57 
+L 71.55 56.57 
+M 144.66 85.32 
+L 144.68 85.32 
+M 23.84 54.94 
+L 23.86 54.94 
+M 261.70 81.81 
+L 261.72 81.81 
+M 182.02 86.22 
+L 182.05 86.22 
+M 257.24 74.70 
+L 257.26 74.70 
+M 63.62 52.55 
+L 63.65 52.55 
+M 259.18 55.28 
+L 259.20 55.28 
+M 186.09 84.16 
+L 186.12 84.16 
+M 304.01 66.57 
+L 304.03 66.57 
+M 43.32 81.95 
+L 43.34 81.95 
+M 23.50 80.07 
+L 23.52 80.07 
+M 91.54 64.92 
+L 91.56 64.92 
+M 77.63 86.84 
+L 77.66 86.84 
+M 270.18 67.95 
+L 270.20 67.95 
+M 76.13 69.33 
+L 76.15 69.33 
+M 46.71 56.28 
+L 46.74 56.28 
+M 204.80 104.55 
+L 204.83 104.55 
+M 28.10 68.27 
+L 28.12 68.27 
+M 42.93 56.55 
+L 42.95 56.55 
+M 47.20 54.16 
+L 47.22 54.16 
+M 72.69 110.47 
+L 72.71 110.47 
+M 47.20 60.32 
+L 47.22 60.32 
+M 45.74 53.37 
+L 45.77 53.37 
+M 259.86 54.79 
+L 259.88 54.79 
+M 49.23 102.55 
+L 49.26 102.55 
+M 144.17 53.88 
+L 144.20 53.88 
+M 44.68 58.76 
+L 44.70 58.76 
+M 66.34 62.75 
+L 66.36 62.75 
+M 140.10 82.98 
+L 140.13 82.98 
+M 45.94 97.61 
+L 45.96 97.61 
+M 44.72 63.97 
+L 44.75 63.97 
+M 274.10 56.78 
+L 274.13 56.78 
+M 94.93 95.61 
+L 94.96 95.61 
+M 48.26 79.50 
+L 48.29 79.50 
+M 180.62 85.18 
+L 180.64 85.18 
+M 44.29 56.34 
+L 44.31 56.34 
+M 272.65 108.94 
+L 272.68 108.94 
+M 271.73 68.09 
+L 271.75 68.09 
+M 255.20 75.04 
+L 255.23 75.04 
+M 178.34 109.66 
+L 178.36 109.66 
+M 94.69 68.85 
+L 94.71 68.85 
+M 31.15 110.39 
+L 31.18 110.39 
+M 169.76 66.56 
+L 169.79 66.56 
+M 47.73 81.05 
+L 47.75 81.05 
+M 143.74 56.45 
+L 143.76 56.45 
+M 94.35 107.43 
+L 94.38 107.43 
+M 61.88 61.64 
+L 61.90 61.64 
+M 44.29 107.40 
+L 44.31 107.40 
+M 255.20 91.00 
+L 255.23 91.00 
+M 42.45 85.92 
+L 42.47 85.92 
+M 173.20 54.27 
+L 173.23 54.27 
+M 76.76 78.12 
+L 76.78 78.12 
+M 46.81 96.04 
+L 46.83 96.04 
+M 44.92 97.06 
+L 44.94 97.06 
+M 272.21 58.87 
+L 272.24 58.87 
+M 170.20 97.99 
+L 170.22 97.99 
+M 160.55 103.98 
+L 160.58 103.98 
+M 45.64 94.30 
+L 45.67 94.30 
+M 44.00 76.71 
+L 44.02 76.71 
+M 61.64 78.60 
+L 61.66 78.60 
+M 173.35 63.50 
+L 173.37 63.50 
+M 48.94 78.23 
+L 48.96 78.23 
+M 170.34 94.30 
+L 170.37 94.30 
+M 61.35 86.94 
+L 61.37 86.94 
+M 146.35 63.01 
+L 146.38 63.01 
+M 70.51 74.33 
+L 70.53 74.33 
+M 170.15 54.68 
+L 170.17 54.68 
+M 99.73 89.51 
+L 99.75 89.51 
+M 127.74 78.69 
+L 127.77 78.69 
+M 172.04 76.25 
+L 172.06 76.25 
+M 253.65 61.22 
+L 253.68 61.22 
+M 63.43 102.74 
+L 63.46 102.74 
+M 66.05 87.32 
+L 66.07 87.32 
+M 48.31 57.58 
+L 48.33 57.58 
+M 43.80 108.79 
+L 43.83 108.79 
+M 253.75 62.74 
+L 253.77 62.74 
+M 172.57 86.80 
+L 172.60 86.80 
+M 75.93 62.32 
+L 75.96 62.32 
+M 44.58 110.75 
+L 44.60 110.75 
+M 291.70 89.77 
+L 291.72 89.77 
+M 47.73 106.69 
+L 47.75 106.69 
+M 253.70 72.78 
+L 253.73 72.78 
+M 46.23 95.16 
+L 46.25 95.16 
+M 71.96 69.83 
+L 71.98 69.83 
+M 70.56 55.58 
+L 70.58 55.58 
+M 28.49 103.84 
+L 28.51 103.84 
+M 140.49 60.25 
+L 140.51 60.25 
+M 143.78 107.82 
+L 143.81 107.82 
+M 181.05 88.84 
+L 181.08 88.84 
+M 257.14 85.95 
+L 257.17 85.95 
+M 253.51 82.46 
+L 253.53 82.46 
+M 75.06 53.65 
+L 75.09 53.65 
+M 255.30 65.51 
+L 255.32 65.51 
+M 170.49 93.09 
+L 170.51 93.09 
+M 74.53 95.40 
+L 74.55 95.40 
+M 44.34 60.35 
+L 44.36 60.35 
+M 73.51 59.27 
+L 73.54 59.27 
+M 35.81 81.17 
+L 35.83 81.17 
+M 279.63 91.00 
+L 279.65 91.00 
+M 48.26 52.56 
+L 48.29 52.56 
+M 143.49 92.67 
+L 143.52 92.67 
+M 41.82 100.54 
+L 41.84 100.54 
+M 160.26 59.34 
+L 160.29 59.34 
+M 77.82 63.35 
+L 77.85 63.35 
+M 96.44 71.88 
+L 96.46 71.88 
+M 46.90 54.72 
+L 46.93 54.72 
+M 142.86 56.65 
+L 142.89 56.65 
+M 44.58 67.13 
+L 44.60 67.13 
+M 245.27 60.49 
+L 245.29 60.49 
+M 255.98 96.74 
+L 256.00 96.74 
+M 48.65 102.99 
+L 48.67 102.99 
+M 44.14 71.75 
+L 44.17 71.75 
+M 76.81 69.12 
+L 76.83 69.12 
+M 44.97 101.47 
+L 44.99 101.47 
+M 249.97 87.97 
+L 249.99 87.97 
+M 46.27 57.56 
+L 46.30 57.56 
+M 170.20 78.17 
+L 170.22 78.17 
+M 280.02 77.17 
+L 280.04 77.17 
+M 189.44 99.87 
+L 189.46 99.87 
+M 78.94 80.26 
+L 78.96 80.26 
+M 287.43 80.41 
+L 287.46 80.41 
+M 64.88 106.08 
+L 64.91 106.08 
+M 70.85 53.33 
+L 70.87 53.33 
+M 44.77 77.58 
+L 44.80 77.58 
+M 171.46 110.96 
+L 171.48 110.96 
+M 46.08 65.69 
+L 46.11 65.69 
+M 47.20 53.55 
+L 47.22 53.55 
+M 194.28 76.49 
+L 194.31 76.49 
+" clip-path="url(#p6ad7b84743)" style="fill: none; stroke: #656d76; stroke-opacity: 0.6; stroke-width: 3.4; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_9">
+    <defs>
+     <path id="mebda18c278" d="M -0 4.94 
+L 4.94 0 
+L 0 -4.94 
+L -4.94 -0 
+z
+" style="stroke: #0b6fb8; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p6ad7b84743)">
+     <use xlink:href="#mebda18c278" x="303.231858" y="81.803984" style="fill: #0b6fb8; stroke: #0b6fb8; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_10">
+    <defs>
+     <path id="mdd06ebb768" d="M -0 4.94 
+L 4.94 0 
+L 0 -4.94 
+L -4.94 -0 
+z
+" style="stroke: #c8500a; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p6ad7b84743)">
+     <use xlink:href="#mdd06ebb768" x="38.544799" y="81.803984" style="fill: #c8500a; stroke: #c8500a; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_11"/>
+   <g id="patch_3">
+    <path d="M 5.76 145.09 
+L 318.24 145.09 
+" style="fill: none; stroke: #656d76; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="5.76" y="12.51" transform="rotate(-0 5.76 12.51)">seed0</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_4">
+    <path d="M 336.24 145.09 
+L 648.72 145.09 
+L 648.72 18.51 
+L 336.24 18.51 
+L 336.24 145.09 
+z
+" style="fill: none"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 375.11 145.09 
+L 375.11 18.51 
+" clip-path="url(#pf512d2a6ed)" style="fill: none; stroke: #d0d7de; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m83b69a2e76" x="375.111898" y="145.097969" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="375.111898" y="158.847969" transform="rotate(-0 375.111898 158.847969)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m83b69a2e76" x="423.576068" y="145.097969" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="423.576068" y="158.847969" transform="rotate(-0 423.576068 158.847969)">0.2</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m83b69a2e76" x="472.040237" y="145.097969" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="472.040237" y="158.847969" transform="rotate(-0 472.040237 158.847969)">0.4</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m83b69a2e76" x="520.504406" y="145.097969" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="520.504406" y="158.847969" transform="rotate(-0 520.504406 158.847969)">0.6</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m83b69a2e76" x="568.968575" y="145.097969" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="568.968575" y="158.847969" transform="rotate(-0 568.968575 158.847969)">0.8</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m83b69a2e76" x="617.432744" y="145.097969" style="fill: #656d76; stroke: #656d76; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="617.432744" y="158.847969" transform="rotate(-0 617.432744 158.847969)">1.0</text>
+     </g>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="492.48" y="171.990703" transform="rotate(-0 492.48 171.990703)">差距中随之而来的比例</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4"/>
+   <g id="line2d_19">
+    <path d="M 438.55 92.45 
+L 438.57 92.45 
+M 412.52 100.26 
+L 412.55 100.26 
+M 427.79 71.61 
+L 427.81 71.61 
+M 384.65 99.81 
+L 384.68 99.81 
+M 425.90 77.21 
+L 425.92 77.21 
+M 402.68 75.76 
+L 402.71 75.76 
+M 427.06 54.48 
+L 427.08 54.48 
+M 379.08 107.07 
+L 379.11 107.07 
+M 396.04 81.80 
+L 396.07 81.80 
+M 420.66 67.38 
+L 420.69 67.38 
+M 371.33 100.87 
+L 371.35 100.87 
+M 389.99 88.41 
+L 390.01 88.41 
+M 375.35 107.62 
+L 375.37 107.62 
+M 386.11 68.46 
+L 386.13 68.46 
+M 378.16 106.15 
+L 378.18 106.15 
+M 408.35 88.00 
+L 408.38 88.00 
+M 421.15 59.73 
+L 421.17 59.73 
+M 543.04 83.44 
+L 543.06 83.44 
+M 421.87 57.42 
+L 421.90 57.42 
+M 421.83 66.09 
+L 421.85 66.09 
+M 382.91 57.26 
+L 382.93 57.26 
+M 390.95 103.81 
+L 390.98 103.81 
+M 400.07 106.99 
+L 400.09 106.99 
+M 396.14 107.18 
+L 396.16 107.18 
+M 390.66 60.01 
+L 390.69 60.01 
+M 575.75 73.88 
+L 575.77 73.88 
+M 392.94 82.00 
+L 392.97 82.00 
+M 373.80 101.67 
+L 373.82 101.67 
+M 378.60 71.54 
+L 378.62 71.54 
+M 381.75 92.55 
+L 381.77 92.55 
+M 369.78 69.34 
+L 369.80 69.34 
+M 388.48 84.14 
+L 388.51 84.14 
+M 393.23 81.36 
+L 393.26 81.36 
+M 392.07 64.69 
+L 392.09 64.69 
+M 425.66 105.86 
+L 425.68 105.86 
+M 428.61 77.15 
+L 428.64 77.15 
+M 543.57 99.68 
+L 543.59 99.68 
+M 392.17 63.60 
+L 392.19 63.60 
+M 563.10 82.46 
+L 563.12 82.46 
+M 425.07 52.93 
+L 425.10 52.93 
+M 384.22 100.53 
+L 384.24 100.53 
+M 389.60 54.45 
+L 389.62 54.45 
+M 395.12 64.02 
+L 395.15 64.02 
+M 376.95 82.91 
+L 376.97 82.91 
+M 378.31 63.28 
+L 378.33 63.28 
+M 389.26 75.72 
+L 389.28 75.72 
+M 399.10 72.64 
+L 399.12 72.64 
+M 380.15 57.36 
+L 380.17 57.36 
+M 373.99 107.48 
+L 374.02 107.48 
+M 389.55 62.01 
+L 389.57 62.01 
+M 380.29 88.78 
+L 380.32 88.78 
+M 413.93 92.10 
+L 413.95 92.10 
+M 412.38 52.61 
+L 412.40 52.61 
+M 383.01 65.19 
+L 383.03 65.19 
+M 375.25 82.65 
+L 375.28 82.65 
+M 379.47 86.37 
+L 379.49 86.37 
+M 423.62 59.50 
+L 423.64 59.50 
+M 365.85 106.21 
+L 365.87 106.21 
+M 397.69 69.49 
+L 397.72 69.49 
+M 427.59 64.72 
+L 427.62 64.72 
+M 379.86 64.12 
+L 379.88 64.12 
+M 374.28 92.30 
+L 374.31 92.30 
+M 426.53 64.28 
+L 426.55 64.28 
+M 424.54 98.03 
+L 424.56 98.03 
+M 407.29 89.93 
+L 407.31 89.93 
+M 373.02 86.68 
+L 373.05 86.68 
+M 380.20 79.35 
+L 380.22 79.35 
+M 378.89 104.68 
+L 378.91 104.68 
+M 379.57 87.30 
+L 379.59 87.30 
+M 411.07 111.32 
+L 411.09 111.32 
+M 552.24 67.36 
+L 552.27 67.36 
+M 369.39 61.01 
+L 369.41 61.01 
+M 371.62 103.13 
+L 371.64 103.13 
+M 383.54 69.76 
+L 383.56 69.76 
+M 424.39 62.83 
+L 424.42 62.83 
+M 393.38 53.34 
+L 393.40 53.34 
+M 546.38 61.49 
+L 546.40 61.49 
+M 404.62 86.28 
+L 404.65 86.28 
+M 377.87 53.46 
+L 377.89 53.46 
+M 390.71 53.80 
+L 390.74 53.80 
+M 396.48 81.58 
+L 396.50 81.58 
+M 375.30 66.83 
+L 375.32 66.83 
+M 425.36 57.35 
+L 425.39 57.35 
+M 389.31 83.21 
+L 389.33 83.21 
+M 393.47 60.31 
+L 393.50 60.31 
+M 381.89 69.89 
+L 381.92 69.89 
+M 387.90 93.97 
+L 387.93 93.97 
+M 420.81 65.99 
+L 420.83 65.99 
+M 388.19 77.62 
+L 388.22 77.62 
+M 425.41 105.79 
+L 425.44 105.79 
+M 377.82 88.22 
+L 377.85 88.22 
+M 544.88 106.98 
+L 544.90 106.98 
+M 386.69 83.21 
+L 386.71 83.21 
+M 378.89 86.02 
+L 378.91 86.02 
+M 430.65 86.30 
+L 430.67 86.30 
+M 380.73 76.70 
+L 380.75 76.70 
+M 574.88 104.09 
+L 574.90 104.09 
+M 390.18 56.17 
+L 390.20 56.17 
+M 420.66 70.93 
+L 420.69 70.93 
+M 543.62 62.67 
+L 543.64 62.67 
+M 378.31 58.36 
+L 378.33 58.36 
+M 375.25 76.88 
+L 375.28 76.88 
+M 425.56 108.96 
+L 425.58 108.96 
+M 396.72 69.31 
+L 396.75 69.31 
+M 386.88 77.72 
+L 386.91 77.72 
+M 412.13 62.54 
+L 412.16 62.54 
+M 395.36 79.90 
+L 395.39 79.90 
+M 547.78 63.29 
+L 547.81 63.29 
+M 441.26 52.44 
+L 441.28 52.44 
+M 408.79 90.63 
+L 408.81 90.63 
+M 369.63 101.23 
+L 369.65 101.23 
+M 542.36 88.20 
+L 542.38 88.20 
+M 552.58 66.85 
+L 552.61 66.85 
+M 401.18 85.39 
+L 401.20 85.39 
+M 373.36 76.58 
+L 373.39 76.58 
+M 443.64 103.81 
+L 443.66 103.81 
+M 372.64 68.44 
+L 372.66 68.44 
+M 386.84 94.79 
+L 386.86 94.79 
+M 391.15 100.08 
+L 391.17 100.08 
+M 382.86 60.36 
+L 382.89 60.36 
+M 376.46 77.99 
+L 376.49 77.99 
+M 408.30 82.71 
+L 408.33 82.71 
+M 606.77 58.24 
+L 606.79 58.24 
+M 385.96 106.26 
+L 385.99 106.26 
+M 376.42 70.21 
+L 376.44 70.21 
+M 381.36 91.96 
+L 381.38 91.96 
+M 427.84 100.97 
+L 427.86 100.97 
+M 369.68 71.47 
+L 369.70 71.47 
+M 411.41 89.90 
+L 411.43 89.90 
+M 422.94 91.85 
+L 422.97 91.85 
+M 377.29 55.59 
+L 377.31 55.59 
+M 401.13 99.56 
+L 401.16 99.56 
+M 416.98 81.08 
+L 417.00 81.08 
+M 383.64 109.92 
+L 383.66 109.92 
+M 379.47 101.69 
+L 379.49 101.69 
+M 424.44 59.15 
+L 424.47 59.15 
+M 377.82 64.71 
+L 377.85 64.71 
+M 425.99 78.44 
+L 426.02 78.44 
+M 596.35 98.19 
+L 596.37 98.19 
+M 385.43 78.39 
+L 385.45 78.39 
+M 397.16 110.62 
+L 397.18 110.62 
+M 380.20 69.22 
+L 380.22 69.22 
+M 376.66 68.99 
+L 376.68 68.99 
+M 597.36 73.17 
+L 597.39 73.17 
+M 383.06 75.22 
+L 383.08 75.22 
+M 394.69 106.98 
+L 394.71 106.98 
+M 416.88 96.78 
+L 416.91 96.78 
+M 408.84 77.41 
+L 408.86 77.41 
+M 373.51 88.05 
+L 373.53 88.05 
+M 429.58 52.73 
+L 429.60 52.73 
+M 380.87 56.77 
+L 380.90 56.77 
+M 385.72 102.36 
+L 385.74 102.36 
+M 383.35 76.48 
+L 383.37 76.48 
+M 379.08 70.21 
+L 379.11 70.21 
+M 383.88 103.27 
+L 383.90 103.27 
+M 369.39 92.87 
+L 369.41 92.87 
+M 384.65 69.04 
+L 384.68 69.04 
+M 383.49 58.10 
+L 383.52 58.10 
+M 542.74 91.15 
+L 542.77 91.15 
+M 375.79 97.22 
+L 375.81 97.22 
+M 376.56 62.79 
+L 376.59 62.79 
+M 394.35 76.78 
+L 394.37 76.78 
+M 549.48 83.18 
+L 549.51 83.18 
+M 382.52 96.20 
+L 382.55 96.20 
+M 385.38 107.04 
+L 385.41 107.04 
+M 549.77 110.28 
+L 549.80 110.28 
+M 372.10 77.07 
+L 372.13 77.07 
+M 413.10 100.05 
+L 413.13 100.05 
+M 377.19 53.71 
+L 377.22 53.71 
+M 427.01 104.99 
+L 427.04 104.99 
+M 381.12 84.63 
+L 381.14 84.63 
+M 373.60 88.02 
+L 373.63 88.02 
+M 378.84 97.61 
+L 378.86 97.61 
+M 403.65 67.10 
+L 403.68 67.10 
+M 423.57 73.31 
+L 423.60 73.31 
+M 566.64 68.46 
+L 566.66 68.46 
+M 385.96 106.44 
+L 385.99 106.44 
+M 374.91 90.50 
+L 374.94 90.50 
+M 399.92 80.63 
+L 399.94 80.63 
+M 388.53 86.13 
+L 388.56 86.13 
+M 379.52 108.94 
+L 379.54 108.94 
+M 382.67 99.87 
+L 382.69 99.87 
+M 386.50 55.51 
+L 386.52 55.51 
+M 543.13 101.73 
+L 543.16 101.73 
+M 423.52 61.00 
+L 423.55 61.00 
+M 418.24 62.77 
+L 418.26 62.77 
+M 390.66 88.22 
+L 390.69 88.22 
+M 426.58 83.76 
+L 426.60 83.76 
+M 546.57 62.66 
+L 546.60 62.66 
+M 550.50 71.13 
+L 550.52 71.13 
+M 379.08 61.89 
+L 379.11 61.89 
+M 458.51 66.58 
+L 458.54 66.58 
+M 457.98 70.50 
+L 458.00 70.50 
+M 426.48 57.40 
+L 426.50 57.40 
+M 557.04 62.73 
+L 557.07 62.73 
+M 388.19 100.76 
+L 388.22 100.76 
+M 440.82 67.14 
+L 440.85 67.14 
+M 379.71 106.22 
+L 379.74 106.22 
+M 379.18 86.18 
+L 379.20 86.18 
+M 431.91 87.90 
+L 431.93 87.90 
+" clip-path="url(#pf512d2a6ed)" style="fill: none; stroke: #656d76; stroke-opacity: 0.6; stroke-width: 3.4; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_20">
+    <g clip-path="url(#pf512d2a6ed)">
+     <use xlink:href="#mebda18c278" x="611.331105" y="81.803984" style="fill: #0b6fb8; stroke: #0b6fb8; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_21">
+    <g clip-path="url(#pf512d2a6ed)">
+     <use xlink:href="#mdd06ebb768" x="402.125826" y="81.803984" style="fill: #c8500a; stroke: #c8500a; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_22"/>
+   <g id="patch_5">
+    <path d="M 336.24 145.09 
+L 648.72 145.09 
+" style="fill: none; stroke: #656d76; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="336.24" y="12.51" transform="rotate(-0 336.24 12.51)">seed1</text>
+   </g>
+  </g>
+  <g id="legend_1">
+   <g id="line2d_23">
+    <g>
+     <use xlink:href="#mebda18c278" x="206.395898" y="201.122664" style="fill: #0b6fb8; stroke: #0b6fb8; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="221.695898" y="204.097664" transform="rotate(-0 221.695898 204.097664)">选定集合的头</text>
+   </g>
+   <g id="line2d_24">
+    <g>
+     <use xlink:href="#mdd06ebb768" x="294.795898" y="201.122664" style="fill: #c8500a; stroke: #c8500a; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="310.095898" y="204.097664" transform="rotate(-0 310.095898 204.097664)">其余所有头</text>
+   </g>
+   <g id="line2d_25">
+    <defs>
+     <path id="mc23e76bc2d" d="M 0 1.75 
+C 0.46 1.75 0.90 1.56 1.23 1.23 
+C 1.56 0.90 1.75 0.46 1.75 0 
+C 1.75 -0.46 1.56 -0.90 1.23 -1.23 
+C 0.90 -1.56 0.46 -1.75 0 -1.75 
+C -0.46 -1.75 -0.90 -1.56 -1.23 -1.23 
+C -1.56 -0.90 -1.75 -0.46 -1.75 0 
+C -1.75 0.46 -1.56 0.90 -1.23 1.23 
+C -0.90 1.56 -0.46 1.75 0 1.75 
+z
+" style="stroke: #656d76"/>
+    </defs>
+    <g>
+     <use xlink:href="#mc23e76bc2d" x="374.695898" y="201.122664" style="fill: #656d76; stroke: #656d76"/>
+    </g>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="389.995898" y="204.097664" transform="rotate(-0 389.995898 204.097664)">7 个头的随机集合</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6ad7b84743">
+   <rect x="5.76" y="18.51" width="312.48" height="126.587969"/>
+  </clipPath>
+  <clipPath id="pf512d2a6ed">
+   <rect x="336.24" y="18.51" width="312.48" height="126.587969"/>
+  </clipPath>
+ </defs>
+</svg>
