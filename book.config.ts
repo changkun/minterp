@@ -24,6 +24,17 @@ export default defineBook({
       home: "README.zh.md",
       title: "动手学可解释性",
       subtitle: "拆解一个自己训练的语言模型",
+      // The series as a Chinese page names it. A book that has no Chinese edition yet
+      // keeps its English name and address.
+      series: {
+        name: "AI 安全",
+        items: [
+          { label: "1", title: "Scalable Oversight 入门", url: "https://changkun.de/scalable-oversight/" },
+          { label: "2", title: "AI Alignment", url: "https://changkun.de/alignbook/" },
+          { label: "3", title: "动手学可解释性", current: true },
+          { label: "+", title: "A Language Model from Scratch", url: "https://changkun.de/minllm/" },
+        ],
+      },
     },
   },
   // A link from a note to a file of this repository becomes a page showing the
