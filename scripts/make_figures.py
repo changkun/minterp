@@ -1,27 +1,48 @@
 """
 Draw the figures of the notes from the files under runs/.
 
-    uv run --group figures scripts/make_figures.py
+    uv run --group figures scripts/make_figures.py              # docs/figures/
+    uv run --group figures scripts/make_figures.py --lang zh    # docs/zh/figures/
 
 Every figure shows the spread over the prompts and not only a mean: a dot
 per prompt, or a median with the middle half of the prompts around it. The
 SVG files carry both a light and a dark set of colors and follow the
 reader's system, so one file serves a light page and a dark one.
+
+--lang zh draws the same figures from the same runs, under the same names,
+for the Chinese edition: every word a reader sees is in Chinese, and what is
+data or a term the Chinese notes keep in English (names, the ends of the
+sentence patterns, seeds, numbers, MLP, logit, token, top-k, the names of the
+directions of step 7) stays as it is. The drawing code is
+the same for both languages. Every string a figure prints enters matplotlib
+through Text.set_text, and with --lang zh that call looks the string up in
+the table ZH at the end of this file, which holds each English string beside
+its Chinese one. A string that is not in the table stops the run, and so
+does an entry no figure uses. Without the option, or with --lang en, the
+script draws the English set exactly as before.
 """
 
+import argparse
 import json
+import logging
+import os
 import re
+import sys
+import warnings
 
 import matplotlib
 
 matplotlib.use("svg")
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib import font_manager
 from matplotlib.patches import Rectangle
+from matplotlib.text import Text
 
-from minterp.tasks import TEMPLATES
+from minterp.tasks import CANDIDATES, TEMPLATES
 
 OUT = "docs/figures"
+CSS_FONTS = None  # with --lang zh, the fonts written into the files; see chinese()
 SEEDS = ("seed0", "seed1")
 VERSIONS = ("clean", "flipped", "neutral")
 
@@ -67,6 +88,11 @@ def save(fig, name):
     # Hundredths of a point are enough for a path, and a third of its size.
     svg = re.sub(r' d="[^"]*"', lambda m: re.sub(r"(-?\d+\.\d\d)\d+", r"\1", m.group(0)), svg)
     svg = re.sub(r"(<svg[^>]*>)", rf"\1<style>@media (prefers-color-scheme: dark){{{rules}}}</style>", svg, count=1)
+    if CSS_FONTS:  # the Chinese set, see chinese()
+        svg, n = re.subn(r"font-family: [^;\"]*", f"font-family: {CSS_FONTS}", svg)
+        assert n == svg.count("<text"), path
+        LABELS.append((name, PRINTED[:]))
+        PRINTED.clear()
     with open(path, "w") as f:
         f.write(svg)
     print("wrote", path)
@@ -824,28 +850,278 @@ def limits_dictionaries():
     save(fig, "limits-dictionaries")
 
 
+FIGURES = (behavior, lens, attribution, versions, probe_end, probe_where, probe_controls, patch_travel, patch_parts, patch_choice,
+           circuit_diagram, circuit_writes, circuit_sets, sae_names, sae_readers, sae_often, features_count, steer_who, steer_kind,
+           limits_models, limits_parts, limits_seeds, limits_units, limits_dictionaries)
+
+
+# The Chinese set. Each English string a figure prints, beside the Chinese one
+# it becomes with --lang zh; grouped by the figure that first prints it. A key
+# with a {field} is a pattern: the field stands for a seed (seed0), a number
+# or a head (7.0), which goes into the Chinese at the place its field names.
+# The words follow the glossary of the Chinese editions; the step 7 names of
+# directions (pair, names, means, order, latent) are their keys in runs/steer
+# and stay, as the glossary keeps pair, means and order.
+ZH = {
+    # read-behavior
+    "clean: the first name acts, so B is due": "干净：施动者是第一个名字，所以该出现 B",
+    "flipped: the second name acts, so A is due": "翻转：施动者是第二个名字，所以该出现 A",
+    "neutral: a third name acts": "中性：施动者是第三个名字",
+    "median of the {n} prompts": "{n} 个提示词的中位数",
+    "logit of B minus logit of A, last position": "B 的 logit 减 A 的 logit，最后一个位置",
+    "{seed}: validation loss {loss}": "{seed}：验证损失 {loss}",
+    # read-lens
+    "emb": "嵌入",
+    "stream decoded after block": "在该块之后解码的流",
+    "logit of B minus logit of A": "B 的 logit 减 A 的 logit",
+    # read-attribution
+    "head {h}": "第 {h} 头",
+    "block": "块",
+    "{seed}: the parts sum to {total}": "{seed}：各部件之和为 {total}",
+    # read-versions
+    "block {b} head {h}": "第 {b} 块第 {h} 头",
+    "block {b} MLP": "第 {b} 块的 MLP",
+    "written directly into logit of B minus logit of A": "直接写入 B 的 logit 减 A 的 logit 的量",
+    # probe-end
+    "reader, clean prompts": "读出器，干净提示词",
+    "reader, flipped prompts": "读出器，翻转提示词",
+    "lens, clean prompts": "透镜，干净提示词",
+    "lens, flipped prompts": "透镜，翻转提示词",
+    "one held-out pattern": "一个留出句式",
+    "due name right, percent of test prompts": "答对该出现的名字，占测试提示词的百分比",
+    "stream after block": "该块之后的流",
+    # probe-where
+    "first\nname": "第一个\n名字",
+    "second\nname": "第二个\n名字",
+    "acting\nname": "施动者",
+    "the token\nafter it": "它后面的\ntoken",
+    "last\nposition": "最后一个\n位置",
+    "{seed}: due name right, percent, the worse version": "{seed}：答对该出现的名字的百分比，较差的版本",
+    # probe-controls
+    "tested on pairs it trained on": "在训练过的名字对上测试",
+    "tested on new pairs": "在新的名字对上测试",
+    "{seed}: the due name at the acting name": "{seed}：该出现的名字，在施动者处",
+    "at the second name, pairs it trained on": "在第二个名字处，训练过的名字对",
+    "at the acting name, pairs it trained on": "在施动者处，训练过的名字对",
+    "at the last position, pairs it trained on": "在最后一个位置，训练过的名字对",
+    "at the second name, new pairs": "在第二个名字处，新的名字对",
+    "{seed}: a made-up label, a random name per pair": "{seed}：虚构标签，每个名字对一个随机名字",
+    "right, percent of test prompts": "答对，占测试提示词的百分比",
+    # patch-travel
+    "token\nafter it": "它后面的\ntoken",
+    "tokens\nbetween": "中间的\ntoken",
+    "{seed}: who acts. Clean stream into the flipped run": "{seed}：谁在做动作。干净的流修补进翻转运行",
+    "up to the\nacting name": "直到\n施动者",
+    "{seed}: the second name. Stream with another name into the clean run": "{seed}：第二个名字。换了另一个名字的流修补进干净运行",
+    # patch-parts
+    "{seed}: share of the gap that comes along": "{seed}：差距中随之而来的比例",
+    # patch-choice
+    "the flipped prompt's": "翻转提示词的",
+    "the neutral prompt's": "中性提示词的",
+    "the average over prompts": "各提示词上的均值",
+    "nothing": "置零",
+    "change of the logit difference on the clean prompts": "干净提示词上 logit 差的变化",
+    "the part's output replaced by": "部件输出的替身",
+    # circuit-diagram
+    "{head}  reads {share}": "{head}  读取 {share}",
+    "full\nstop": "句号",
+    "{seed}, clean prompt: the first name acts": "{seed}，干净提示词：施动者是第一个名字",
+    "{seed}, flipped prompt: the second name acts": "{seed}，翻转提示词：施动者是第二个名字",
+    "raises the name it reads": "提高它读取的名字",
+    "lowers the name it reads": "降低它读取的名字",
+    "writes at the acting name; what it writes was not decoded": "在施动者处写入；写入的内容没有解码",
+    # circuit-writes
+    "clean:\nA acts": "干净：\nA 是施动者",
+    "flipped:\nB acts": "翻转：\nB 是施动者",
+    "neutral:\nC acts": "中性：\nC 是施动者",
+    "head (block.head)": "头（块.头）",
+    # circuit-sets
+    "share of the gap that comes along": "差距中随之而来的比例",
+    "the heads of the set": "选定集合的头",
+    "all other heads": "其余所有头",
+    "a random set of {n} heads": "{n} 个头的随机集合",
+    # sae-names
+    "when it is": "是的时候",
+    "when it is not": "不是的时候",
+    "{seed}: the name acts; {n} different latents": "{seed}：名字是施动者；{n} 个不同的潜变量",
+    "{seed}: the name is the other one; {n} different latents": "{seed}：名字是另一个名字；{n} 个不同的潜变量",
+    "the latent fires, percent of prompts": "潜变量激活，占提示词的百分比",
+    # sae-readers
+    "the stream": "流",
+    "the rebuilt\nstream": "重建的流",
+    "what the\ndictionary misses": "字典遗漏的\n部分",
+    "clean prompts, mean": "干净提示词，均值",
+    "flipped prompts, mean": "翻转提示词，均值",
+    "other name right, percent of test rows": "答对另一个名字，占测试行的百分比",
+    # sae-often
+    "a latent fires on this share of tokens": "潜变量在这一比例的 token 上激活",
+    "latents": "潜变量个数",
+    # features-count
+    "moved for real": "实际修补",
+    "estimated from the gradient": "由梯度估计",
+    "all of what the dictionary rebuilds, for real": "字典重建的全部，实际修补",
+    "latents moved, highest-ranked first": "修补的潜变量个数，从排名最高的开始",
+    "one sentence pattern": "一个句式",
+    # steer-who
+    "a third name acts": "施动者是第三个名字",
+    "the flipped prompt itself": "翻转提示词本身",
+    "dose: 1 is the direction as built": "剂量：1 为构建出的方向",
+    "share of the way from the clean\nanswer to the flipped one": "从干净答案走向翻转答案\n的比例",
+    "share of prompts where A\nis now above B": "A 现在高于 B 的\n提示词比例",
+    "pair: the same two names in the other four patterns": "pair：同样两个名字在其余四种句式中",
+    "names: pair, with a term per name and none for the two together": "names：pair，每个名字一项，两个名字合在一起没有项",
+    "means + order": "means + order",
+    "means: who acts, by name": "means：谁在做动作，按名字",
+    "order: the same vector for every pair": "order：每个名字对用同一个向量",
+    "control: means for two names not in the prompt": "对照：不在提示词中的两个名字的 means",
+    "control: a random direction as long as pair": "对照：与 pair 等长的随机方向",
+    "the range over the five sentence patterns": "五种句式上的范围",
+    # steer-kind
+    "means: She names minus He names": "means：She 类名字减 He 类名字",
+    "latent: the one the six She names share": "latent：六个 She 类名字共享的那个潜变量",
+    "control: a random direction": "对照：随机方向",
+    "She names: the direction is taken away (thin: one name in one sentence)": "She 类名字：减去方向（细线：一个句子中的一个名字）",
+    "He names: the direction is added (thin: one name in one sentence)": "He 类名字：加上方向（细线：一个句子中的一个名字）",
+    "{seed}\nlogit of She minus logit of He": "{seed}\nShe 的 logit 减 He 的 logit",
+    # limits-models
+    "{seed}, {n} blocks": "{seed}，{n} 个块",
+    "the open model, {n} blocks": "公开模型，{n} 个块",
+    "depth, as a share of the model's blocks": "深度，占模型块数的比例",
+    "who acts, moved at one position": "谁在做动作，在一个位置上修补",
+    "dose": "剂量",
+    "the pair direction, at half depth": "名字对方向，在一半深度处",
+    "share of the way to the flipped answer": "走向翻转答案的比例",
+    "share of prompts with A above B": "A 高于 B 的提示词比例",
+    "left: at the acting name": "左：在施动者处",
+    "left: at the last position": "左：在最后一个位置",
+    # limits-parts
+    "head": "头",
+    "clean part into the flipped run: share of the gap\nthat comes along, mean of the five patterns": "干净的部件修补进翻转运行：差距中随之而来的比例，\n五种句式的均值",
+    "clean part into the flipped run": "干净的部件修补进翻转运行",
+    "flipped part into the clean run": "翻转的部件修补进干净运行",
+    "share of the gap": "占差距的比例",
+    "parts of 0.05 or more:\none dot per sentence pattern": "0.05 及以上的部件：\n每个句式一个点",
+    # limits-seeds: the rows of the table of step 8, by step
+    "{step} · clean prompts with B above A": "{step} · B 高于 A 的干净提示词",
+    "{step} · flipped prompts with A above B": "{step} · A 高于 B 的翻转提示词",
+    "{step} · written by the last quarter of the blocks": "{step} · 由最后四分之一的块写入",
+    "{step} · the due name read at half depth, clean": "{step} · 该出现的名字在一半深度处读出，干净",
+    "{step} · the same, flipped": "{step} · 同上，翻转",
+    "{step} · depth to which the acting name carries half": "{step} · 施动者承载一半所到的深度",
+    "{step} · the seven heads together": "{step} · 七个头合起来",
+    "{step} · variance the dictionary misses": "{step} · 字典遗漏的方差",
+    "{step} · the loss rises by": "{step} · 损失上升",
+    "{step} · carried by what the dictionary rebuilds": "{step} · 由字典重建的部分承载",
+    "{step} · carried by the highest-ranked latent": "{step} · 由排名最高的潜变量承载",
+    "{step} · the veto head's write to a She name\nagainst its own kind, in logits": "{step} · 否决头对 She 类名字的写入，\n相对其同类，以 logit 计",
+    "{step} · the pair direction at dose 1": "{step} · 剂量为 1 时的名字对方向",
+    "{step} · its part with a term per name": "{step} · 其中每个名字一项的部分",
+    "{step} · the names' means with the shared vector": "{step} · 名字的均值加共享向量",
+    "{step} · the names' means alone": "{step} · 仅名字的均值",
+    "{step} · the shared vector alone": "{step} · 仅共享向量",
+    "{step} · a random direction of the same length": "{step} · 等长的随机方向",
+    "{step} · the kind alone, on pairs of two kinds": "{step} · 仅类别，在两类名字组成的名字对上",
+    "{step} · gap between two She names\nagainst that between two kinds": "{step} · 两个 She 类名字之间的差距，\n相对两类名字之间的差距",
+    "both": "两者",
+    "each, though\nthey differ": "各自相同，\n两者却不同",
+    "seed0 only": "仅 seed0",
+    "seed1 only": "仅 seed1",
+    "neither": "都不相同",
+    "seed2 is\nthe same as": "seed2 与\n谁相同",
+    "seed2, the third": "seed2，第三个",
+    "the row's value: a share, or logits where the row says so": "该行的值：比例，该行注明时为 logit",
+    "the rows that are numbers, for three story models: a tick at the row's value,\na dot per sentence pattern where the row is a mean over the patterns":
+        "是数值的各行，三个故事模型：竖线标出该行的值，\n该行是各句式的均值时，每个句式一个点",
+    # limits-units
+    "plain top-k, {n} latents": "普通 top-k，{n} 个潜变量",
+    "batch top-k, {n}": "批 top-k，{n}",
+    "where 99% of random directions fall": "99% 的随机方向所落的范围",
+    "{seed}: every latent": "{seed}：每个潜变量",
+    "{seed}: the latents that left their first direction": "{seed}：离开了初始方向的潜变量",
+    "share of those latents": "占这些潜变量的比例",
+    "cosine of the best counterpart in the other seed's dictionary": "另一个随机种子的字典中最佳对应潜变量的余弦",
+    # limits-dictionaries
+    "the first dictionary": "第一个字典",
+    "a second, trained from another seed": "第二个，用另一个随机种子训练",
+    "left: one sentence pattern": "左：一个句式",
+    "right: one name in one sentence": "右：一个句子中的一个名字",
+    "{seed}\nshare of the gap that comes along": "{seed}\n差距中随之而来的比例",
+    "logit of She minus logit of He": "She 的 logit 减 He 的 logit",
+    "who acts: the highest-ranked latents, moved for real": "谁在做动作：排名最高的潜变量，实际修补",
+    "the shared latent added at a He name": "在 He 类名字处加上共享潜变量",
+    "dose: 1 is the latent's mean value on She names": "剂量：1 为该潜变量在 She 类名字上的均值",
+}
+
+# Printed as they are in both sets: the names, the ends of the five sentence
+# patterns under step 1's first figure, the names A, B and C, and MLP.
+KEEP = {*CANDIDATES, *(short(t) for t in TEMPLATES), "A", "B", "C", "MLP"}
+FIELD = r"seed\d|[+\-−]?\d[\d.,]*"  # what a {field} of ZH stands for
+PATTERNS = [(key, re.compile(re.sub(r"\\\{(\w+)\\\}", lambda m: f"(?P<{m[1]}>{FIELD})", re.escape(key)))) for key in ZH if "{" in key]
+USED, PRINTED, LABELS = set(), [], []  # the keys looked up; (English, Chinese) of the figure being drawn; and of each figure
+
+# Fonts that hold Chinese characters, any of which measures them right: every
+# one is a full em wide in all of them, and in whatever font a browser draws.
+HAN_FONTS = ("Hiragino Sans GB", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", "Heiti SC", "Arial Unicode MS")
+
+
+def zh(text):
+    """The Chinese of an English string a figure prints, by ZH; data as it is."""
+    if not re.search("[A-Za-z]", text) or text in KEEP or re.fullmatch(r"seed\d", text):
+        return text
+    if text in ZH:
+        key, out = text, ZH[text]
+    else:
+        for key, pattern in PATTERNS:
+            if m := pattern.fullmatch(text):
+                out = ZH[key].format(**m.groupdict())
+                break
+        else:
+            raise KeyError(f"--lang zh: no Chinese for {text!r}; add it to ZH in {__file__}")
+    USED.add(key)
+    if (text, out) not in PRINTED:
+        PRINTED.append((text, out))
+    return out
+
+
+def chinese():
+    """
+    Set matplotlib up for the Chinese set. The labels are measured with the
+    font the English set is measured with, and a Chinese font behind it for
+    the characters that font lacks, as a browser draws them: so digits, Latin
+    words and the minus sign keep their English widths, and a glyph missing
+    from both is an error, not a warning. The files then name a list of
+    fonts that a reader's system has, Latin first.
+    """
+    global OUT, CSS_FONTS
+    installed = {f.name for f in font_manager.fontManager.ttflist}
+    han = next((f for f in HAN_FONTS if f in installed), None)
+    if han is None:
+        sys.exit(f"--lang zh measures Chinese labels with a Chinese font, and matplotlib finds none of: {', '.join(HAN_FONTS)}")
+    plt.rcParams["font.family"] = ["sans-serif", han]
+    warnings.filterwarnings("error", message="Glyph .* missing from font")
+    # Hiragino Sans GB comes in weights 300 and 600, and matplotlib says so for
+    # every label. The weight does not change the width of a character.
+    logging.getLogger("matplotlib.font_manager").addFilter(lambda r: not r.getMessage().startswith("findfont: Failed to find font weight") or han not in r.getMessage())
+    CSS_FONTS = "'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif"
+    OUT = "docs/zh/figures"
+    os.makedirs(OUT, exist_ok=True)
+    english = Text.set_text
+
+    def set_text(self, s):
+        english(self, None if s is None else zh(str(s)))
+        if "\n" in self.get_text() and re.search("[一-鿿]", self.get_text()):
+            self.set_linespacing(1.45)  # a Chinese character fills its em, a Latin letter does not: more space between lines
+
+    Text.set_text = set_text
+
+
 if __name__ == "__main__":
-    behavior()
-    lens()
-    attribution()
-    versions()
-    probe_end()
-    probe_where()
-    probe_controls()
-    patch_travel()
-    patch_parts()
-    patch_choice()
-    circuit_diagram()
-    circuit_writes()
-    circuit_sets()
-    sae_names()
-    sae_readers()
-    sae_often()
-    features_count()
-    steer_who()
-    steer_kind()
-    limits_models()
-    limits_parts()
-    limits_seeds()
-    limits_units()
-    limits_dictionaries()
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--lang", choices=("en", "zh"), default="en",
+                        help="en: the figures of the notes, into docs/figures/ (the default). zh: the same figures with Chinese labels, into docs/zh/figures/")
+    if parser.parse_args().lang == "zh":
+        chinese()
+    for figure in FIGURES:
+        figure()
+    if CSS_FONTS and set(ZH) - USED:
+        sys.exit(f"--lang zh: no figure printed these entries of ZH: {sorted(set(ZH) - USED)}")
