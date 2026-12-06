@@ -24,11 +24,13 @@ site: snapshot
 	cd $(SNAPSHOT) && $(BOOKKIT) build --out $(CURDIR)/_site
 
 # Every page in a browser at two widths, the layout at every width from a
-# phone to a wide screen, and the fixed header under an elastic scroll.
+# phone to a wide screen, and the fixed header under an elastic scroll, in
+# both languages.
 check: site
 	$(BOOKKIT) shots --all
-	$(BOOKKIT) sweep index.html 08-limits.html src/scripts/patch.py.html --base /minterp/
+	$(BOOKKIT) sweep index.html 08-limits.html src/scripts/patch.py.html zh/index.html zh/08-limits.html --base /minterp/
 	$(BOOKKIT) bounce 08-limits.html --base /minterp/
+	$(BOOKKIT) bounce zh/08-limits.html --base /minterp/
 
 deploy: check
 	rsync -az --delete _site/ $(HOST):$(DEST)
