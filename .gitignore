@@ -1,6 +1,6 @@
 /out/
 .venv/
-node_modules/
+node_modules
 _site/
 .cache/
 __pycache__/
