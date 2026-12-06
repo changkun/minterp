@@ -100,10 +100,21 @@ record the notes quote; `MINTERP_RUNS=runs` writes there.
 The notes, this page and the code they link are also a website:
 [changkun.de/minterp](https://changkun.de/minterp/). It is built from this
 repository as it is, with nothing written for the site but
-[`book.config.ts`](book.config.ts). The engine,
+[`book.config.ts`](book.config.ts) and one style rule
+([`site/zh.css`](site/zh.css)). The engine,
 [bookkit](https://github.com/changkun/bookkit), also builds the author's
 books; `make site` needs a checkout of it beside this one (`../bookkit`, at
 the commit `book.config.ts` names, with `npm ci` run in it).
+
+## Chinese edition
+
+Every page exists in Chinese as well: [`README.zh.md`](README.zh.md) for this
+page and [`docs/zh/`](docs/zh/) for the nine notes, with the plots drawn again
+with Chinese labels from the same runs (`scripts/make_figures.py --lang zh`).
+On the website they are under
+[changkun.de/minterp/zh](https://changkun.de/minterp/zh/). A Chinese page
+follows its original block for block, and `python3 tools/zh_parity.py --all`
+checks that.
 
 ## License
 
