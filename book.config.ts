@@ -37,6 +37,8 @@ export default defineBook({
       },
     },
   },
+  // Rules for the Chinese pages, added to the engine's stylesheet.
+  css: ["site/zh.css"],
   // A link from a note to a file of this repository becomes a page showing the
   // file. A link to a directory, such as runs/patch/, leads to it on GitHub.
   sources: { branch: "main", directories: true },

@@ -1,0 +1,3 @@
+/* The Chinese pages. Where the browser can, the last lines of a paragraph or a table cell
+   are broken so that the last one does not hold a single character. */
+:root[lang="zh"] :is(p, li, dd, blockquote, figcaption, td, th) { text-wrap: pretty; }
