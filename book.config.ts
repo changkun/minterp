@@ -17,6 +17,15 @@ export default defineBook({
   content: "docs",
   pages: ["01-read.md", "02-probe.md", "03-patch.md", "04-circuit.md", "05-features.md", "06-feature-circuit.md", "07-steer.md", "08-limits.md", "09-stack.md"],
   home: "README.md",
+  // The Chinese edition: the same notes under /zh/, the addresses above unchanged.
+  translations: {
+    zh: {
+      content: "docs/zh",
+      home: "README.zh.md",
+      title: "动手做可解释性",
+      subtitle: "用一个你自己能训练的模型",
+    },
+  },
   // A link from a note to a file of this repository becomes a page showing the
   // file. A link to a directory, such as runs/patch/, leads to it on GitHub.
   sources: { branch: "main", directories: true },
