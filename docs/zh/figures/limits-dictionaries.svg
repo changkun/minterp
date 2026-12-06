@@ -155,7 +155,7 @@ L -3.5 0
     </g>
     <g id="text_7">
      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(14.911084 106.56086) rotate(-90)">seed0</text>
-     <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(27.236689 139.301173) rotate(-90)">差距中随之而来的比例</text>
+     <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(27.240908 134.801173) rotate(-90)">随之移动的差距比例</text>
     </g>
    </g>
    <g id="line2d_14">
@@ -1597,7 +1597,7 @@ L 324.13 325.37
     </g>
     <g id="text_31">
      <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(14.911084 269.629921) rotate(-90)">seed1</text>
-     <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(27.236689 302.370233) rotate(-90)">差距中随之而来的比例</text>
+     <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(27.240908 297.870233) rotate(-90)">随之移动的差距比例</text>
     </g>
    </g>
    <g id="line2d_129">
@@ -2946,7 +2946,7 @@ z
     </g>
    </g>
    <g id="text_48">
-    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="363.79" y="383.809664" transform="rotate(-0 363.79 383.809664)">左：一个句式</text>
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="363.79" y="383.809664" transform="rotate(-0 363.79 383.809664)">左：一种句式</text>
    </g>
    <g id="line2d_234">
     <path d="M 431.79 380.83 

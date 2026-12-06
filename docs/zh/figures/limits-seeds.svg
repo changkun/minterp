@@ -217,7 +217,7 @@ L 0 3.5
     <g id="ytick_6">
      <g id="line2d_13"/>
      <g id="text_12">
-      <text style="font-size: 8px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #1f2328" x="152.87625" y="158.328252" transform="rotate(-0 152.87625 158.328252)">3 · 施动者承载一半所到的深度</text>
+      <text style="font-size: 8px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #1f2328" x="152.87625" y="158.328252" transform="rotate(-0 152.87625 158.328252)">3 · 施动者承载一半差距的深度</text>
      </g>
     </g>
     <g id="ytick_7">
@@ -253,8 +253,8 @@ L 0 3.5
     <g id="ytick_12">
      <g id="line2d_19"/>
      <g id="text_18">
-      <text style="font-size: 8px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(35.08125 286.902069)">6 · 否决头对 She 类名字的写入，</text>
-      <text style="font-size: 8px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(69.75625 297.108788)">相对其同类，以 logit 计</text>
+      <text style="font-size: 8px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(35.08125 286.888007)">6 · 否决头对 She 类名字的写入，</text>
+      <text style="font-size: 8px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(63.97875 297.122851)">相对于同类，单位是 logit</text>
      </g>
     </g>
     <g id="ytick_13">
@@ -266,7 +266,7 @@ L 0 3.5
     <g id="ytick_14">
      <g id="line2d_21"/>
      <g id="text_20">
-      <text style="font-size: 8px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #1f2328" x="152.87625" y="335.623706" transform="rotate(-0 152.87625 335.623706)">7 · 其中每个名字一项的部分</text>
+      <text style="font-size: 8px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #1f2328" x="152.87625" y="335.623706" transform="rotate(-0 152.87625 335.623706)">7 · 其中每个名字各一项的部分</text>
      </g>
     </g>
     <g id="ytick_15">
@@ -303,7 +303,7 @@ L 0 3.5
      <g id="line2d_27"/>
      <g id="text_26">
       <text style="font-size: 8px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(35.08125 463.863149)">7 · 两个 She 类名字之间的差距，</text>
-      <text style="font-size: 8px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(64.87625 474.662368)">相对两类名字之间的差距</text>
+      <text style="font-size: 8px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(56.87625 474.662368)">相对于两类名字之间的差距</text>
      </g>
     </g>
    </g>
@@ -1244,8 +1244,8 @@ L 602.55 476.19
     <text style="font-size: 8px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #656d76" transform="translate(607.913881 29.953859)">谁相同</text>
    </g>
    <g id="text_48">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(156.37625 15.065068)">是数值的各行，三个故事模型：竖线标出该行的值，</text>
-    <text style="font-weight: 700; font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(156.37625 27.092549)">该行是各句式的均值时，每个句式一个点</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(156.37625 15.065068)">以数值表示的各行，三个故事模型：短竖线标出该行的值，</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(156.37625 27.092549)">该行是各句式的均值时，每种句式一个点</text>
    </g>
    <g id="legend_1">
     <g id="line2d_130">

@@ -2206,7 +2206,7 @@ L 445.19 160.60
 " style="fill: none; stroke: #656d76; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_9">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="259.564141" y="13.5" transform="rotate(-0 259.564141 13.5)">latent：六个 She 类名字共享的那个潜变量</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="259.564141" y="13.5" transform="rotate(-0 259.564141 13.5)">latent：六个 She 类名字共享的潜变量</text>
    </g>
   </g>
   <g id="axes_3">

@@ -90,7 +90,7 @@ L 0 3.5
      </g>
     </g>
     <g id="text_6">
-     <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="174.963828" y="176.824859" transform="rotate(-0 174.963828 176.824859)">潜变量在这一比例的 token 上激活</text>
+     <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="174.963828" y="176.824859" transform="rotate(-0 174.963828 176.824859)">潜变量激活的 token 比例</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">

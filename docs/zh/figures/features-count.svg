@@ -175,7 +175,7 @@ L -3.5 0
      </g>
     </g>
     <g id="text_14">
-     <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="13.373438" y="103.340703" transform="rotate(-90 13.373438 103.340703)">差距中随之而来的比例</text>
+     <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="13.373438" y="103.340703" transform="rotate(-90 13.373438 103.340703)">随之移动的差距比例</text>
     </g>
    </g>
    <g id="line2d_14">
@@ -690,31 +690,31 @@ L 648.72 188.17
   </g>
   <g id="legend_1">
    <g id="line2d_57">
-    <path d="M 222.69 240.53 
-L 231.19 240.53 
-L 239.69 240.53 
+    <path d="M 222.69 240.59 
+L 231.19 240.59 
+L 239.69 240.59 
 " style="fill: none; stroke: #0b6fb8; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
    <g id="text_24">
-    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="246.49" y="243.509328" transform="rotate(-0 246.49 243.509328)">实际修补</text>
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="246.49" y="243.569094" transform="rotate(-0 246.49 243.569094)">实际修补</text>
    </g>
    <g id="line2d_58">
-    <path d="M 222.69 253.41 
-L 231.19 253.41 
-L 239.69 253.41 
+    <path d="M 222.69 253.47 
+L 231.19 253.47 
+L 239.69 253.47 
 " style="fill: none; stroke: #c8500a; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
    <g id="text_25">
-    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="246.49" y="256.394133" transform="rotate(-0 246.49 256.394133)">由梯度估计</text>
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="246.49" y="256.453898" transform="rotate(-0 246.49 256.453898)">由梯度估计</text>
    </g>
    <g id="line2d_59">
-    <path d="M 305.99 240.53 
-L 314.49 240.53 
-L 322.99 240.53 
+    <path d="M 305.99 240.59 
+L 314.49 240.59 
+L 322.99 240.59 
 " style="fill: none; stroke-dasharray: 4,2; stroke-dashoffset: 0; stroke: #656d76"/>
    </g>
    <g id="text_26">
-    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="329.79" y="243.509328" transform="rotate(-0 329.79 243.509328)">字典重建的全部，实际修补</text>
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="329.79" y="243.569094" transform="rotate(-0 329.79 243.569094)">字典重建的全部，实际修补</text>
    </g>
    <g id="line2d_60">
     <defs>
@@ -735,7 +735,7 @@ z
     </g>
    </g>
    <g id="text_27">
-    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="329.79" y="256.513664" transform="rotate(-0 329.79 256.513664)">一个句式</text>
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="329.79" y="256.513664" transform="rotate(-0 329.79 256.513664)">一种句式</text>
    </g>
   </g>
  </g>

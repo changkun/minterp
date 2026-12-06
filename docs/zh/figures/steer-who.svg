@@ -389,8 +389,8 @@ L -3.5 0
      </g>
     </g>
     <g id="text_9">
-     <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(15.196553 150.088672) rotate(-90)">从干净答案走向翻转答案</text>
-     <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(27.219111 114.088672) rotate(-90)">的比例</text>
+     <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(15.196553 145.588672) rotate(-90)">从干净答案到翻转答案</text>
+     <text style="font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #1f2328" transform="translate(27.29083 132.088672) rotate(-90)">走过全程的比例</text>
     </g>
    </g>
    <g id="line2d_16">
@@ -1867,78 +1867,78 @@ L 658.98 361.12
   </g>
   <g id="legend_1">
    <g id="line2d_89">
-    <path d="M 122.67 412.55 
-L 131.17 412.55 
-L 139.67 412.55 
+    <path d="M 107.56 412.55 
+L 116.06 412.55 
+L 124.56 412.55 
 " style="fill: none; stroke: #1f2328; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="text_35">
-    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="146.473867" y="415.529773" transform="rotate(-0 146.473867 415.529773)">pair：同样两个名字在其余四种句式中</text>
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="131.362461" y="415.529773" transform="rotate(-0 131.362461 415.529773)">pair：同样两个名字，取自其余四种句式</text>
    </g>
    <g id="line2d_90">
-    <path d="M 122.67 425.88 
-L 131.17 425.88 
-L 139.67 425.88 
+    <path d="M 107.56 425.88 
+L 116.06 425.88 
+L 124.56 425.88 
 " style="fill: none; stroke: #0b6fb8; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="text_36">
-    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="146.473867" y="428.861492" transform="rotate(-0 146.473867 428.861492)">names：pair，每个名字一项，两个名字合在一起没有项</text>
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="131.362461" y="428.861492" transform="rotate(-0 131.362461 428.861492)">names：把 pair 写成每个名字各一项，不含两个名字合起来的项</text>
    </g>
    <g id="line2d_91">
-    <path d="M 122.67 438.28 
-L 131.17 438.28 
-L 139.67 438.28 
+    <path d="M 107.56 438.28 
+L 116.06 438.28 
+L 124.56 438.28 
 " style="fill: none; stroke: #0a8f68; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="text_37">
-    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="146.473867" y="441.258211" transform="rotate(-0 146.473867 441.258211)">means + order</text>
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="131.362461" y="441.258211" transform="rotate(-0 131.362461 441.258211)">means + order</text>
    </g>
    <g id="line2d_92">
-    <path d="M 122.67 451.21 
-L 131.17 451.21 
-L 139.67 451.21 
+    <path d="M 107.56 451.21 
+L 116.06 451.21 
+L 124.56 451.21 
 " style="fill: none; stroke: #c8500a; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="text_38">
-    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="146.473867" y="454.185516" transform="rotate(-0 146.473867 454.185516)">means：谁在做动作，按名字</text>
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="131.362461" y="454.185516" transform="rotate(-0 131.362461 454.185516)">means：谁在做动作，按名字取均值</text>
    </g>
    <g id="line2d_93">
-    <path d="M 373.15 412.55 
-L 381.65 412.55 
-L 390.15 412.55 
+    <path d="M 388.26 412.55 
+L 396.76 412.55 
+L 405.26 412.55 
 " style="fill: none; stroke-dasharray: 6,3; stroke-dashoffset: 0; stroke: #c8500a; stroke-width: 1.5"/>
    </g>
    <g id="text_39">
-    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="396.956914" y="415.529773" transform="rotate(-0 396.956914 415.529773)">order：每个名字对用同一个向量</text>
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="412.06832" y="415.529773" transform="rotate(-0 412.06832 415.529773)">order：每个名字对用同一个向量</text>
    </g>
    <g id="line2d_94">
-    <path d="M 373.15 425.55 
-L 381.65 425.55 
-L 390.15 425.55 
+    <path d="M 388.26 425.55 
+L 396.76 425.55 
+L 405.26 425.55 
 " style="fill: none; stroke-dasharray: 6,3; stroke-dashoffset: 0; stroke: #656d76; stroke-width: 1.5"/>
    </g>
    <g id="text_40">
-    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="396.956914" y="428.534109" transform="rotate(-0 396.956914 428.534109)">对照：不在提示词中的两个名字的 means</text>
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="412.06832" y="428.534109" transform="rotate(-0 412.06832 428.534109)">对照：不在提示词中的两个名字的 means</text>
    </g>
    <g id="line2d_95">
-    <path d="M 373.15 438.41 
-L 381.65 438.41 
-L 390.15 438.41 
+    <path d="M 388.26 438.41 
+L 396.76 438.41 
+L 405.26 438.41 
 " style="fill: none; stroke-dasharray: 1.5,3; stroke-dashoffset: 0; stroke: #656d76; stroke-width: 1.5"/>
    </g>
    <g id="text_41">
-    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="396.956914" y="441.385711" transform="rotate(-0 396.956914 441.385711)">对照：与 pair 等长的随机方向</text>
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="412.06832" y="441.385711" transform="rotate(-0 412.06832 441.385711)">对照：与 pair 等长的随机方向</text>
    </g>
    <g id="patch_14">
-    <path d="M 373.15 454.65 
-L 390.15 454.65 
-L 390.15 448.70 
-L 373.15 448.70 
+    <path d="M 388.26 454.65 
+L 405.26 454.65 
+L 405.26 448.70 
+L 388.26 448.70 
 z
 " style="fill: #656d76; opacity: 0.25"/>
    </g>
    <g id="text_42">
-    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="396.956914" y="454.657664" transform="rotate(-0 396.956914 454.657664)">五种句式上的范围</text>
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="412.06832" y="454.657664" transform="rotate(-0 412.06832 454.657664)">五种句式上的范围</text>
    </g>
   </g>
  </g>

@@ -1038,7 +1038,7 @@ L 318.24 361.06
 " style="fill: none; stroke: #656d76; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_46">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="26.774844" y="199.186641" transform="rotate(-0 26.774844 199.186641)">seed0：名字是另一个名字；7 个不同的潜变量</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="26.774844" y="199.186641" transform="rotate(-0 26.774844 199.186641)">seed0：名字是不做动作的另一个名字；7 个不同的潜变量</text>
    </g>
   </g>
   <g id="axes_4">
@@ -1381,17 +1381,17 @@ L 648.72 361.06
 " style="fill: none; stroke: #656d76; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_66">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="357.254844" y="199.186641" transform="rotate(-0 357.254844 199.186641)">seed1：名字是另一个名字；8 个不同的潜变量</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="357.254844" y="199.186641" transform="rotate(-0 357.254844 199.186641)">seed1：名字是不做动作的另一个名字；8 个不同的潜变量</text>
    </g>
   </g>
   <g id="legend_1">
    <g id="line2d_217">
     <g>
-     <use xlink:href="#me6a8565f6f" x="265.19" y="407.330664" style="fill: #0b6fb8; stroke: #0b6fb8"/>
+     <use xlink:href="#me6a8565f6f" x="248.19" y="407.330664" style="fill: #0b6fb8; stroke: #0b6fb8"/>
     </g>
    </g>
    <g id="text_67">
-    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="280.49" y="410.305664" transform="rotate(-0 280.49 410.305664)">是的时候</text>
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="263.49" y="410.305664" transform="rotate(-0 263.49 410.305664)">处于该角色时</text>
    </g>
    <g id="line2d_218">
     <g>
@@ -1399,7 +1399,7 @@ L 648.72 361.06
     </g>
    </g>
    <g id="text_68">
-    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="355.29" y="410.305664" transform="rotate(-0 355.29 410.305664)">不是的时候</text>
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="355.29" y="410.305664" transform="rotate(-0 355.29 410.305664)">不处于该角色时</text>
    </g>
   </g>
  </g>
