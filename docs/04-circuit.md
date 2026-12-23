@@ -364,10 +364,9 @@ model was built from. They need not be the units in which it computes.
 5. Knock out everything outside the seven heads by the average over the
    neutral prompts, as Wang et al. do with their reference prompts. How
    much of the logit difference on clean prompts is left?
-6. Run the script on your own model, after the scripts of steps 1 and 3,
-   all three with `MINTERP_RUNS=runs` in front. The script takes its heads
-   from the records in `runs/`, which otherwise describe the models of this
-   note. Does the output of one head move where its copying heads look?
+6. Run the script on your own model, after the scripts of steps 1 and 3.
+   It takes its heads from what those two found in your model. Does the
+   output of one head move where the copying heads look?
 
 ## References
 

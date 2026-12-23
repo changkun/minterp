@@ -118,10 +118,9 @@ fail on yours.
 
 Scripts write their results to `out/runs/`. The files under `runs/` are the
 record the notes quote, and it describes the author's models. The scripts
-of steps 4 to 8 read what earlier steps found from that record. To follow
-your own models, put `MINTERP_RUNS=runs` in front of every command from
-step 1 on. That replaces the record, so the tests of the notes' numbers
-will fail until `git checkout runs` brings it back.
+of steps 4 to 8 build on what earlier steps found. They read your own
+result in `out/runs/` if there is one, and the record if there is none. So
+to follow your own models, run the scripts in order from step 1 on.
 
 ## Website
 
