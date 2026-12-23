@@ -7,7 +7,7 @@
 import { defineBook } from "bookkit/config.ts";
 
 export default defineBook({
-  bookkit: "fb610fd0327f8f466c40090c6735b09a188c29e6",
+  bookkit: "9ad028e08c7d82760858d69e752e47dc8e9f3622",
   title: "Interpretability by Hand",
   subtitle: "On a Model You Can Train",
   author: "Changkun Ou",
@@ -15,7 +15,7 @@ export default defineBook({
   url: "https://changkun.de/minterp/",
   // The notes in reading order, as they are in docs/. The landing page is the README.
   content: "docs",
-  pages: ["01-read.md", "02-probe.md", "03-patch.md", "04-circuit.md", "05-features.md", "06-feature-circuit.md", "07-steer.md", "08-limits.md", "09-stack.md"],
+  pages: ["01-read.md", "02-probe.md", "03-patch.md", "04-circuit.md", "05-features.md", "06-feature-circuit.md", "07-steer.md", "08-limits.md", "09-stack.md", "changelog.md"],
   home: "README.md",
   // The Chinese edition: the same notes under /zh/, the addresses above unchanged.
   translations: {
