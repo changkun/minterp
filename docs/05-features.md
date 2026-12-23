@@ -8,24 +8,27 @@ Results: [`runs/sae/`](../runs/sae/)
 
 [Step 4](04-circuit.md) described the model in the parts it was built
 from: heads and positions. Those need not be the units in which it keeps
-track of things. This step trains a dictionary that looks for such units,
-judges it the way dictionaries are usually judged, and then asks the
-question of this walk-through: at the place where step 4 found a head
-fetching the other name, does the dictionary have a unit for it?
+track of things. This step looks for other units with a dictionary. That is
+a second, small network that rewrites each vector of the stream as a sum of
+a few directions, taken from a list of thousands. With luck one direction
+stands for one thing, such as "Lily is the one who acts". The step judges
+the dictionary in the usual way and then asks a harder question. Step 4
+found a head that fetches the other name, the one that does not act. Does
+the dictionary have a unit for that name?
 
 ## A dictionary for the stream
 
 Elhage et al. (2022) studied small ReLU networks trained on made-up data
-with sparse features, and found that such a network can represent more
-features than it has dimensions when few of them are present at a time.
-They call it superposition. The hypothesis behind a dictionary is that the
-stream of a language model is like that: each vector a sum of a few
-directions out of many, more than its 384 numbers, so that no single
-coordinate means anything.
+in which only a few features, the things to keep track of, are present at a
+time. They found that such a network can represent more features than it has
+dimensions, and call this superposition. A dictionary rests on the
+hypothesis that the stream of a language model is like that. Each of its
+vectors would be a sum of a few directions out of many, more than its 384
+numbers, and no single one of those numbers would mean anything.
 
-A sparse autoencoder looks for the directions. It maps a stream vector to
-many more numbers than the vector has, the latents, lets only a few of them
-be non-zero, and maps those back to the vector:
+The dictionary used here is a sparse autoencoder. It maps a stream vector
+to many more numbers than the vector has, the latents. It lets only a few of
+them be non-zero, and maps those back to the vector:
 
     z = top_k(W_enc (x - b) + b_enc)         the latents: the k largest kept, if above zero
     x_hat = W_dec z + b                      the vector rebuilt from at most k directions
@@ -33,18 +36,19 @@ be non-zero, and maps those back to the vector:
 The code also divides `x` by one number, the stream's typical size at that
 depth, before all this. The autoencoder is trained to make `x_hat` close to
 `x`. Each column of `W_dec` is one direction, and a latent's value says how
-much of that direction a vector contains. Bricken et al. (2023) trained one
-on a one-layer transformer and found its features a more monosemantic unit
-of analysis than the model's neurons. Keeping the k largest latents is the
+much of that direction a vector contains. A latent fires on a token when it
+is not zero there. Bricken et al. (2023) trained one on a one-layer
+transformer and found its features more monosemantic, closer to one meaning
+each, than the model's neurons. Keeping the k largest latents is the
 k-sparse autoencoder, which Gao et al. (2024) apply to language models. It
-sets the number of active latents directly, where the variant with a
-penalty has a strength to tune.
+sets the number of active latents directly. Another variant puts a penalty
+on the latents instead, and then the strength of the penalty has to be
+tuned.
 
 [`sae.py`](../minterp/sae.py) is that autoencoder, with a newer variant
-that step 8 tries beside it. The test of the autoencoder is superposition
-in miniature: vectors of 24 numbers are built as sums
-of 3 directions out of 60, and the autoencoder, shown only the vectors,
-finds a direction close to most of the 60.
+that step 8 tries beside it. Its test is superposition in miniature. It
+builds vectors of 24 numbers as sums of 3 directions out of 60. Shown only
+the vectors, the autoencoder finds a direction close to most of the 60.
 
 ## Training one here
 
@@ -53,8 +57,9 @@ uv run scripts/sae.py                 # about 90 seconds on the laptop's GPU
 uv run scripts/sae.py --model seed1
 ```
 
-The dictionary is trained on the stream after block 4, the block of the
-fetching heads of step 4. Its training data is not the task. It is ordinary
+The dictionary is trained on the stream after block 4. That is the block
+where step 4 found the fetching heads, which bring the other name to the
+acting name's position. Its training data is not the task. It is ordinary
 story text: 1,024,000 stream vectors from the stories the model was trained
 on, at every position. It has 4,096 latents, of which at most 32 are active
 on a vector. One dictionary is trained per model, with one setting, and the
@@ -63,7 +68,9 @@ these two dictionaries. A run on another machine gives others.
 
 ## Judged the usual way
 
-All on stories the dictionary did not train on.
+All numbers are from stories the dictionary did not train on. Variance is
+the spread of the stream's vectors around their mean, and the loss is the
+model's error in predicting the next token.
 
 | | seed0 | seed1 |
 |---|---|---|
@@ -80,18 +87,18 @@ Two yardsticks say what these numbers are worth. Thirty-two directions
 chosen for each vector out of 4,096 miss 8% of the variance, where the best
 thirty-two fixed directions miss 57%. And with the rebuilt stream in place
 of the real one at every position, the model's loss rises by 3.2% and 3.9%.
-The 99% is the more flattering way to say the same thing, because it is
+The 99% in the last row says the same in a more flattering way. It is
 measured against a stream replaced by its mean, which ruins the model. Gao
 et al. warn about scores measured against a baseline of the same kind, a
 stream set to zero.
 
 ![How often the latents fire: the number of latents by the share of tokens they fire on, for both dictionaries](figures/sae-often.svg)
 
-What do the latents fire on? The script takes sixteen latents at evenly
-spaced ranks of how often they fire, so that the sample is not picked by
-eye, and prints the text on which each fires most. Five of the sixteen of
-seed0 follow, and these five were picked: they are among the readable ones.
-The token a latent fires on is in brackets.
+What do the latents fire on? The script ranks them by how often they fire
+and takes sixteen at evenly spaced ranks, so that the sample is not picked
+by eye. It prints the text on which each fires most. The table shows five
+of the sixteen of seed0. These five were picked: they are among the
+readable ones. The token a latent fires on is in brackets.
 
 | Latent | fires on | its strongest examples | of all its firings, on the token of its strongest example |
 |---|---|---|---|
@@ -103,25 +110,27 @@ The token a latent fires on is in brackets.
 
 Of the sixteen, seven in seed0 and five in seed1 have 24 or more of their
 30 strongest activations on one token, and six in each have fewer than 12.
-Over all 4,096 latents the first is true of 35%, in both dictionaries. The
-last column shows what the strongest examples can hide. Twelve of the
-thirty-two sampled latents of the two dictionaries look like one word at
-their strongest, and eight of those twelve fire on that word in a minority
-of their firings.
+Over all 4,096 latents, 35% have 24 or more there, in both dictionaries.
+The last column shows what the strongest examples can hide. The sample is
+thirty-two latents over the two dictionaries, and twelve of them look like
+one word at their strongest. Eight of those twelve fire on that word in a
+minority of their firings.
 
 ## The task: a latent for the name that acts
 
-Now the task. At the acting name's position after block 4, the stream holds
-the name that acts, which is the token there. Step 4's reading was that it
-also holds the other name, fetched by a head in that block: step 2's reader
-gets the other name right there on 95% and 90% of its test rows in seed0.
-Does the dictionary have a latent for each?
+Now the task. In clean prompts the first-mentioned name acts, in flipped
+ones the second. At the acting name's position after block 4, the stream
+holds the name that acts, which is the token there. By step 4's reading it
+also holds the other name, fetched by a head in that block. Step 2
+fitted a reader, a linear map from the stream to a name. It gets the other
+name right there on 95% and 90% of its clean and flipped test rows in
+seed0. Does the dictionary have a latent for each of the two names?
 
 For each of the twelve names the script picks the latent that best tells
-the prompts where that name acts from the others, by how often it fires,
-and likewise for the name as the other name. It also asks whether any
-latent separates the two groups by the size of its activation, which is the
-kind of test Gao et al. use for features they expect.
+the prompts where that name acts from the others, by how often it fires. It
+does the same for the name as the other name. It also asks whether any
+latent separates the two groups by the size of its activation, a kind of
+test that Gao et al. use for features they expect.
 
 ![For each name, the latent that best marks it as the name that acts and as the other name: how often it fires when the name has that role and when it has not, for both dictionaries](figures/sae-names.svg)
 
@@ -139,37 +148,37 @@ kind of test Gao et al. use for features they expect.
 
 For the name that acts there is a latent per name on these prompts. They
 are not latents for the token alone. On stories, the token of the name
-makes up between 1% and 60% of what each of them fires on in seed0, and
-only two of the twelve have 24 of their 30 strongest activations on the
-name's token (three in seed1).
+makes up between 1% and 60% of what each of them fires on in seed0. Only
+two of the twelve have 24 of their 30 strongest activations on the name's
+token, and three in seed1.
 
-For the other name there is a latent per name for few of the twelve. By
-firing, only Max in seed1 has one. By size, Tim, Max and Jack have one in
-seed0 and Max and Jack in seed1. For the other nine or ten names there is
-none by either test. The best latent for Lily as the other name is also the
-best for Mia and for Lucy in seed0, fires on 62% of the prompts where the
-other name is not Lily, and fires on 4.1% of all story tokens.
+As the other name, few of the twelve have a latent. By firing, only Max in
+seed1 has one. By size, Tim, Max and Jack have one in seed0 and Max and
+Jack in seed1. For the other nine or ten names there is none by either
+test. In seed0 the best latent for Lily as the other name is also the best
+for Mia and for Lucy. It fires on 62% of the prompts where the other name
+is not Lily, and on 4.1% of all story tokens.
 
 ## Kept, or missed?
 
 No latent of its own is not the same as not there. The other name could be
 spread over several latents, or it could be in the part of the stream that
 the dictionary does not rebuild. At this position that part is larger than
-on stories: 11% and 12% by the same yardstick as the stories' 8%, and 29%
-and 30% of what differs among the task's prompts. In size it is about a
-third of the stream there.
+on stories. The dictionary misses 11% and 12% here by the yardstick that
+gave 8% on stories, and 29% and 30% of what differs among the task's
+prompts. In size the missed part is about a third of the stream there.
 
-Step 2's reader can say what is where. It is fitted, as there, on four
+Step 2's reader can say what is where. As there, it is fitted on four
 sentence patterns and tested on the fifth, on pairs of names it has not
-seen, on three inputs: the stream, the rebuilt stream, and the difference
-between the two, which is what the dictionary misses. A fourth input gives
-the floor: the stream with the other name averaged out of it, as defined in
-the next section. The
-last two columns count a guess as right if it is a name of the right kind,
-where the two kinds are the six names after which the model goes on
-with "She" and the six after which it goes on with "He".
+seen. It gets one of three inputs: the stream, the rebuilt stream, or the
+difference between the two, which is what the dictionary misses. A fourth
+input gives the floor: the stream with the other name averaged out of it,
+as defined in the next section. The names come in two kinds: the six after
+which the model goes on with "She", and the six after which it goes on with
+"He". The last two columns count a guess as right if it is a name of the
+right kind.
 
-![The other name at the acting name's position, read by step 2's reader fitted on the stream, on the rebuilt stream and on what the dictionary misses: percent of test rows right, one dot per held-out pattern, for both models](figures/sae-readers.svg)
+![The other name at the acting name's position, read by step 2's reader fitted on the stream, on the rebuilt stream and on what the dictionary misses: percent of test rows right, one dot per held-out pattern, for both models; the thin gray line is a guess among twelve names](figures/sae-readers.svg)
 
 | A reader fitted on | the other name right: seed0 | seed1 | a name of the right kind: seed0 | seed1 |
 |---|---|---|---|---|
@@ -183,39 +192,39 @@ rows.
 
 **The dictionary keeps the kind of name and loses much of which name.**
 From the rebuilt stream a reader names the other name on a third to two
-fifths of the rows, less than half as often as from the stream, and a name
-of the right kind on more than four in five, against one in two for a
-reader that has nothing of the other name to go on.
-From what the dictionary misses, a reader does nearly as well as from the
-whole stream.
+fifths of the rows, less than half as often as from the stream. It still
+names one of the right kind on more than four rows in five. A reader that
+has nothing of the other name to go on does so on one in two. From what the
+dictionary misses, a reader does nearly as well as from the whole stream.
 
-That is what can be read from each part by a reader fitted on it. What
-step 2's own reader used is a different question, and its scores can be
-split: they are linear, so its score on the stream is its score on the
-rebuilt part plus its score on the missed part. Of the margin by which it
+That is what a reader fitted on each part can read there. What step 2's own
+reader used is a different question. Its scores are linear, so its score on
+the stream is its score on the rebuilt part plus its score on the missed
+part. Of the margin by which it
 puts the right name above the others, 61% and 58% come from the missed part
 in seed0, and 60% and 54% in seed1. More than half of what that reader went
 by is in the part the dictionary does not rebuild.
 
-By the usual measures the dictionary rebuilt the stream well. It is
-trained and judged on the stream as a whole, over all of the text, and what
+By the usual measures the dictionary rebuilt the stream well. But it is
+trained and judged on the stream as a whole, over all of the text. What
 tells one name from another at one position is a small part of that. Gao et
-al. make the general point: reconstruction and sparsity are not what a
-dictionary is for, and they propose to judge one also by whether features
-one expects were recovered. Here the expected feature was not recovered for
-most names.
+al. make the general point that reconstruction and sparsity are not what a
+dictionary is for. They propose to ask also whether features one expects
+were recovered. Here the expected feature was not recovered for most names.
 
 ## Does the model mind?
 
-The reader lost most of the other name. What about the model? The test is
-the one of step 3: change the stream at the acting name's position and look
-at the answer, and at the veto head of step 4, which reads that position
-from the last one. Two changes are compared. One puts the rebuilt stream
-there. The other gives a scale: it removes the other name altogether, by
-giving every prompt the mean stream of the eleven prompts of its pattern
-and version in which the same name acts. Those differ in the other name
-only. All numbers are logits, and what the head adds is measured as in step
-4, against the nine names that are none of the prompt's three.
+The reader lost most of the other name. Did the model? The test is the one
+of step 3: change the stream at the acting name's position and look at the
+answer. The veto head of step 4 is looked at too. It reads that position
+from the last one and lowers the name that acts. Two changes are compared.
+One puts the rebuilt stream there. The other gives a scale by removing the
+other name altogether. Eleven prompts of one pattern and version have the
+same acting name and differ in the other name only, and each of them gets
+their mean stream. All numbers are logits. The logit difference
+is that of the second-mentioned name minus that of the first. What the head
+adds is measured as in step 4, against the nine names that are none of the
+prompt's three.
 
 | At the acting name's position | seed0 clean | flipped | seed1 clean | flipped |
 |---|---|---|---|---|
@@ -230,49 +239,51 @@ only. All numbers are logits, and what the head adds is measured as in step
 
 Taking the other name out of this position moves the mean logit difference
 towards zero by 0.55 to 0.72 logits. That is what the other name at this
-position is worth to the mean answer, which fits step 3, where this position
+position is worth to the mean answer. It fits step 3, where this position
 carried a tenth to a seventh of a name. Against that scale, the rebuilt
-stream moves the mean by less than 0.1. The means hide some movement: a
-single prompt moves by 0.24 to 0.38 on average with the rebuilt stream, a
-third to three fifths of what it moves when the name is taken out. And the
-veto head still adds four fifths of what it added to the other name, where
-averaging takes that to zero.
+stream moves the mean by less than 0.1. The means hide some movement. With
+the rebuilt stream a single prompt moves by 0.24 to 0.38 on average, a third
+to three fifths of what it moves when the name is taken out. And the veto
+head still adds four fifths of what it added to the other name, where
+averaging takes that to about zero.
 
-So on average the model loses less than the reader did. A reader fitted on the rebuilt
-stream names the other name on 42% of clean rows in seed0 where one fitted
-on the stream names it on 95%. The veto head keeps four fifths of its mean
-push. The two were never the same kind of thing, though. The head is not a
-reader of the name: in what it writes, the other name is the largest of
-the eleven names it could be on 16% to 17% of prompts, on 13% to 15% with
-the rebuilt stream, and on 8% to 10% with the name averaged out. Its +0.42 is a small
-push in the right direction on average.
+So on average the model loses less than the reader did. A reader fitted on
+the rebuilt stream names the other name on 42% of clean rows in seed0, and
+one fitted on the stream on 95%. The veto head keeps four fifths of its mean
+push. The two were never the same kind of thing, though, since the head is
+not a reader of the name. In what it writes, the other name is the largest
+of the eleven names it could be on only 16% to 17% of prompts. That is 13%
+to 15% with the rebuilt stream and 8% to 10% with the name averaged out. Its
++0.42 is a small push in the right direction on average.
 
-This note's reading, as a matter of degree and no more: the dictionary
-loses more of what a fitted reader goes by than of what the model's own
-head goes by. Step 2 warned that a reader's score is not a measure of what
+This note's reading is a matter of degree and no more. The dictionary loses
+more of what a fitted reader goes by than of what the model's own head goes
+by. Step 2 warned that a reader's score is not a measure of what
 the model uses. Here the two were measured side by side and differ.
 
-With the rebuilt stream at every position the model still does the task:
-the right name is ahead on 98% of clean and 92% of flipped prompts in seed0
-(100% and 85% without) and on 96% and 78% in seed1 (95% and 76%). In seed0
-both versions shift towards the first name, the clean prompts from +7.90 to
-+7.31 and the flipped ones from −3.93 to −5.51, so that the mean of the two
-versions, which is the lean to the second name, falls from 1.98 to 0.90.
-This note has not traced why. In seed1 it stays where it was, 1.50 and
-1.40.
+With the rebuilt stream at every position the model still does the task. In
+seed0 the right name is ahead on 98% of clean and 92% of flipped prompts,
+against 100% and 85% without it. In seed1 it is ahead on 96% and 78%,
+against 95% and 76%. In seed0 both versions shift towards the first name:
+the clean prompts from +7.90 to +7.31 and the flipped ones from −3.93 to
+−5.51. The mean of the two versions is the lean to the second name, and it
+falls from 1.98 to 0.90. This note has not traced why. In seed1 it stays
+about where it was, 1.50 and 1.40.
 
 ## The same in both models, and not
 
-The same: what the dictionary misses on stories (7.8% and 8.4%) and at the
-acting name (29% and 30% of the variance among the prompts); a latent per
-name for the name that acts; none for most names as the other name; a
-reader on the rebuilt stream at 32% to 42% for the name and above 80% for
-its kind; more than half of step 2's reader's margin in the missed part;
-and a veto head that keeps four fifths of what it adds to the other name.
-Not the same: how well the other name is read from the stream to begin with
-(95 and 90 against 80 and 71), so the fall is larger in seed0; and what the
-rebuilt stream at every position does to the lean, which moves by 1.09
-logits in seed0 and by 0.11 in seed1.
+The same in both: the dictionary misses about 8% of the variance on stories
+and 29% and 30% of the variance among the prompts at the acting name. Every
+name has a latent as the name that acts, and most have none as the other
+name. A reader on the rebuilt stream gets the name on 32% to 42% of the
+rows and its kind on more than 80%. More than half of the margin of step
+2's reader is in the missed part. The veto head keeps four fifths of what
+it adds to the other name.
+
+Not the same: the other name is read better from seed0's stream to begin
+with (95 and 90 against 80 and 71), so the fall is larger there. And with
+the rebuilt stream at every position the lean moves by 1.1 logits in seed0
+and by 0.1 in seed1.
 
 ## What this does not show
 
@@ -283,9 +294,9 @@ logits in seed0 and by 0.11 in seed1.
 - **What the latents mean.** Sixteen latents were described by their eight
   strongest examples. The last column of their table shows how little that
   says about the rest of what a latent fires on.
-- **Which latents the mechanism uses.** That the model loses little with
-  the rebuilt stream says the dictionary keeps most of what is needed here,
-  not in which latents.
+- **Which latents the mechanism uses.** The model loses little with the
+  rebuilt stream, so the dictionary keeps most of what is needed here. It
+  does not say in which latents.
 - **That a second run would find the same latents.** Step 8 trains a
   second dictionary and compares.
 

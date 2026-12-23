@@ -6,24 +6,27 @@ Results: [`runs/stack/`](../runs/stack/)
 
 This repository wrote its own hooks, lens, patches, dictionary and steering
 so that nothing is hidden. Libraries exist for each of these pieces. This
-step maps the pieces to them, and runs one library on the open
-model of [step 8](08-limits.md) to see that it gives the same numbers.
+step says which call of which library does what each piece does here. It then runs one library on
+the open model of [step 8](08-limits.md) to see that it gives the same
+numbers. It does, except where one of its helpers expects changed weights.
 
-Two rules for this note. Every call below was read on 2026-11-21 in the
-library's documentation or, for `decompose_resid`, `logit_attrs`,
-`logit_lens` and the `fwd_hooks` argument with its hook function, in the
-docstrings and signatures of the installed package.
-`AutoModelForCausalLM.from_pretrained` was run and not looked up. And each
-row says whether it was run here or only read. Versions are given where a
-library states one. circuit-tracer was read at its main branch (its latest
-tag is v0.5.3), and the documentation sites of TransformerLens and nnsight
-do not say which version they describe.
+Two rules for this note. First, every call below was read on 2026-11-21.
+`decompose_resid`, `logit_attrs`, `logit_lens` and the `fwd_hooks` argument
+with its hook function were read in the docstrings and signatures of the
+installed package, the others in the library's documentation. Only
+`AutoModelForCausalLM.from_pretrained` was run and not looked up. Second,
+each row says whether it was run here or only read.
 
-The first rule earned its place while this note was written. Tutorials for
+Versions are given where a library states one. circuit-tracer was read at
+its main branch (its latest tag is v0.5.3). The documentation sites of
+TransformerLens and nnsight do not say which version they describe.
+
+The first rule was needed while this note was written. Tutorials for
 TransformerLens written before version 3 load a model with
-`HookedTransformer.from_pretrained`. Its README says that this "was
-removed in TransformerLens 4.0", and the migration guide that importing
-the class raises an error. The replacement is `TransformerBridge`.
+`HookedTransformer.from_pretrained`. The library's README says that this way
+of loading "was removed in TransformerLens 4.0". Its migration guide says
+that importing the class raises an error. The replacement is
+`TransformerBridge`.
 
 ## The map
 
@@ -60,16 +63,16 @@ What the documentation adds to these calls:
   across 140+ architecture families". Its registry file lists 15,753
   models, 1,204 of them verified, and among those
   `Qwen/Qwen2.5-0.5B-Instruct`. A wrapped model keeps the published
-  weights. `bridge.enable_compatibility_mode()` folds the norms into the
-  weights, centers them and moves the attention's value biases into its
-  output bias, as the removed class did by default.
+  weights. `bridge.enable_compatibility_mode()` changes them as the removed
+  class did by default. It folds the norms into the weights, centers them
+  and moves the attention's value biases into its output bias.
 - **nnsight** wraps a model without renaming anything, so the paths depend
   on the model. The open model, as transformers builds it, has its blocks
   under `model.layers` and no `transformer.h`. A value read inside a trace
   must be saved with `.save()` to exist afterwards. Its quick start warns
   that with transformers 5 a block returns a bare tensor, while an
-  attention module still returns a tuple, so that an index `[0]` copied
-  from older code silently takes the first prompt of the batch.
+  attention module still returns a tuple. An index `[0]` copied from older
+  code then silently takes the first prompt of the batch.
 - **SAELens** describes its dictionaries as standard PyTorch modules that
   work with activations from any source. It lists BatchTopK, JumpReLU and
   Matryoshka BatchTopK as the state of the art, and the plain top-k
@@ -94,8 +97,8 @@ the project for one command, here at the versions the record was made
 with. The script loads the open model from the same files by minllm's
 loader and by transformers, compares the two, and then wraps the
 transformers model in a `TransformerBridge`. Both get the same token ids:
-the first sixteen of the 132 clean prompts of the first sentence pattern,
-in which the first name is Lily in eleven and Tom in five.
+the first sixteen of the 132 clean prompts of the first sentence pattern.
+The first name is Lily in eleven of them and Tom in five.
 
 | Compared | Largest absolute difference, any entry | Largest absolute entry |
 |---|---|---|
@@ -119,12 +122,12 @@ here is minllm's forward pass with transformers' modules and the library's
 attention, and the mapping of the names.
 
 Two interventions give the same answer both ways, as a mean over the
-sixteen prompts. With the flipped run's stream put into the clean run at
-the acting name after block 12, the logit difference goes from +6.552 to
-−7.431 by `patch.run` and to −7.431 by `run_with_hooks`. With half of the
-difference between the two runs' streams at that place added there
-instead, one vector per prompt, it is +0.087 by `steer.steered` and +0.087
-by the library.
+sixteen prompts. In the first, the flipped run's stream is put into the
+clean run at the acting name after block 12. The logit difference goes from
++6.552 to −7.431, by `patch.run` and by `run_with_hooks` alike. In the
+second, half of the difference between the two runs' streams at that place
+is added there instead, one vector per prompt. The result is +0.087 by
+`steer.steered` and +0.087 by the library.
 
 **One helper needed care.** `cache.logit_attrs` splits a logit difference
 over the embedding and every block's attention and MLP: 49 parts here.
@@ -138,9 +141,10 @@ norm's learned gain. That gain runs from −0.01 to 16.8 over the
 dimensions, so the result is not a rescaling of the right one: single
 parts are off by up to 5.04 logits. With the stack multiplied by the gain
 before the helper is called, its parts sum to +6.552 and agree with
-minterp's part by part, within 0.00002. In compatibility mode, where the
-gain is folded into the unembedding, the helper is right as it stands for
-a difference of two logits: +6.552, and within 0.00002 part by part.
+minterp's part by part, within 0.00002. In compatibility mode the gain is
+folded into the unembedding, the matrix that turns the final stream into
+logits. There the helper is right as it stands for a difference of two
+logits: +6.552, and within 0.00002 part by part.
 
 So the helper assumes folded weights, and the wrapped model does not fold
 them unless asked. The library documents this, though not on the helper.
@@ -196,6 +200,9 @@ well: transformers' own are called 0 times.
   model the library's tokenizer adds no first token to a string, while
   this repository opens every prompt with `<|endoftext|>`.
 
+This is the last of the nine steps. The exercises below lead from here to
+the libraries.
+
 ## Exercises
 
 1. Redo the position-by-depth patch of step 8 on the open model with
@@ -207,7 +214,7 @@ well: transformers' own are called 0 times.
 3. Train the dictionary of step 5 with SAELens on the story model's stream
    after block 4, once as top-k and once as BatchTopK. The runner in the
    table takes a model that TransformerLens or transformers can load, and
-   the story model is neither: SAELens's documentation (Extending SAELens)
+   the story model is neither. SAELens's documentation (Extending SAELens)
    points to `SAETrainer` with your own source of activations. Does the
    shared latent of step 6 appear in both? Step 8 trains batch top-k
    dictionaries with this repository's own code, which leaves out the

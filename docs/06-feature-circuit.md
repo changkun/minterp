@@ -8,14 +8,16 @@ Results: [`runs/features/`](../runs/features/)
 
 [Step 4](04-circuit.md) described the mechanism in heads, and
 [step 5](05-features.md) trained a dictionary whose latents might be better
-units. This step puts the two together at one place: the acting name's
-position after block 4, where [step 3](03-patch.md) found that the answer's
-dependence on who acts sits, and which step 4's veto head reads two or
-three blocks later. Which latents does the answer depend on there? Is it a
-few, and are they latents one can name?
+units. A feature circuit describes a mechanism in latents instead of heads.
+This step opens the first stage of one, at one place: the acting name's
+position after block 4. [Step 3](03-patch.md) found that the answer's
+dependence on who acts sits there, and step 4's veto head, in block 7 or 8,
+reads it from there. Which latents does the answer depend on? Is it a few,
+and can each be named, as in "Lily acts"?
 
 It ends by correcting step 4. Asked in latents, the question "what does the
-veto head lower" has a different answer for half of the names.
+veto head lower?" has a different answer for half of the names. There it
+lowers a kind of name more than the name.
 
 ## Thousands of latents, one gradient
 
@@ -26,21 +28,21 @@ once.
 
 [`attribute.py`](../minterp/attribute.py) puts the dictionary into the
 forward pass without changing it. The stream after block 4 is written as
-what the dictionary rebuilds plus what it misses, `x = decode(z) + err`, so
-that the latents `z` and the error `err` are things one can change. For a
-number `m` computed from the logits, the gradient of `m` with respect to a
-latent says how `m` moves when the latent moves a little. Taking a latent
-from its value in one run to its value in another is not little, but to
-first order
+what the dictionary rebuilds plus what it misses, `x = decode(z) + err`. Now
+the latents `z` and the error `err` are things one can change. Take a
+number `m` computed from the logits. Its gradient with respect to a latent
+says how `m` moves when the latent moves a little. Taking a latent from its
+value in one run to its value in another is not little, but as a
+straight-line approximation
 
     m(with latent j from the other run) - m  ≈  (z_other[j] - z[j]) * dm/dz[j]
 
-for every latent from one backward pass. This linear approximation of a
-patch is known as attribution patching; Syed et al. (2023) use it to rank
-the connections of a model, and Marks et al. (2024) apply it to the
-features of a dictionary together with its error term, as here. Marks et
-al. report that it underestimates effects early in their model, and
-average the gradient over several points between the two runs instead.
+for every latent from one backward pass. This way to estimate a patch is
+known as attribution patching. Syed et al. (2023) use it to rank the
+connections of a model. Marks et al. (2024) apply it to the features of a
+dictionary together with its error term, as here. They report that it
+underestimates effects early in their model, and average the gradient over
+several points between the two runs instead.
 
 So the estimate is used to choose what to look at, and what it chooses is
 then moved for real.
@@ -52,9 +54,11 @@ uv run scripts/features.py --model seed1
 
 ## What the dictionary carries
 
-First the two parts whole, moved for real at the acting name's position,
-as in step 3: for who acts, from the clean prompt into the flipped run, and
-for a name, from the prompt with another name in its place.
+First the two parts are moved whole and for real at the acting name's
+position, as in step 3. For who acts they come from the clean prompt, where
+the first-mentioned name acts, and go into the flipped run, where the second
+does. For a name they come from the prompt with another name in its place.
+A share of 1 takes the answer all the way from one prompt's to the other's.
 
 | Moved at the acting name | seed0: rebuilt | missed | both | seed1: rebuilt | missed | both |
 |---|---|---|---|---|---|---|
@@ -62,9 +66,9 @@ for a name, from the prompt with another name in its place.
 | the second name, share of the way | 0.075 | 0.025 | 0.099 | 0.071 | 0.027 | 0.097 |
 | the first name, share of the way | 0.114 | 0.030 | 0.144 | 0.085 | 0.033 | 0.118 |
 
-"Both" is the stream itself, and matches step 3. Who acts is in what the
-dictionary rebuilds, almost all of it, in both models and in every sentence
-pattern (0.90 to 0.97 in seed0, 0.98 to 1.02 in seed1). Of the little that
+"Both" is the stream itself, and matches step 3. Who acts is almost all in
+what the dictionary rebuilds, in both models and in every sentence pattern
+(0.90 to 0.97 in seed0, 0.98 to 1.02 in seed1). Of the little that
 this position carries of a name, about three quarters is in what the
 dictionary rebuilds and a quarter in what it misses.
 
@@ -74,15 +78,15 @@ the model weigh the two parts differently, which is what step 5 concluded
 from the other side.
 
 The gradient's estimate has the order of the parts right and the size
-wrong: for who acts it gives 0.57 for the rebuilt part in seed0 where the
-real share is 0.94, and 0.82 against 1.00 in seed1.
+wrong. For who acts it gives the rebuilt part 0.57 in seed0, where the real
+share is 0.94, and 0.82 against 1.00 in seed1.
 
 ## Not a few latents
 
 Between a clean prompt and its flipped twin, 48 latents differ at this
-position in seed0 and 47 in seed1, on average: about sixteen that are on in
-one prompt only, sixteen in the other only, and sixteen that are on in both
-with different values. The script ranks them by the size of their estimate,
+position in seed0 and 47 in seed1, on average. About sixteen are on in the
+first prompt only, sixteen in the second only, and sixteen in both with
+different values. The script ranks them by the size of their estimate,
 prompt by prompt, and moves the highest-ranked ones for real.
 
 ![How much of the gap the highest-ranked latents carry at the acting name, estimated from the gradient and moved for real, by the number of latents moved: mean of the five sentence patterns with one dot per pattern, and the share of everything the dictionary rebuilds as a dashed line, for both models](figures/features-count.svg)
@@ -107,14 +111,14 @@ about as much as the head, 0.27 against 0.21. The veto heads,
 with 0.87 and 0.69, act later and at another position, so they are not a
 fair comparison for a latent after block 4.
 
-**Here the estimate ranks well and counts low.** For each prompt's five
-highest-ranked latents, moved one at a time, the estimate and the real
+**Here the estimate ranks well and counts low.** Each prompt's five
+highest-ranked latents were moved one at a time. The estimate and the real
 effect have the same sign in 99.9% of cases in seed0 and in all of them in
-seed1, and correlate at 0.95 and 0.99. The real effect is larger: for the
+seed1. They correlate at 0.95 and 0.99. The real effect is larger: for the
 highest-ranked latent, +2.03 logits against an estimated +1.59 in seed0,
 and +2.02 against +1.81 in seed1. That is these two models, this place and
-this measure. Syed et al. report a much weaker agreement between the two in one
-of their cases.
+this measure. Syed et al. report a much weaker agreement between the two in
+one of their cases.
 
 ## A latent for the name, twice
 
@@ -122,11 +126,12 @@ Step 5 found, for each name, a latent that fires when that name acts. If
 those were the units of the mechanism, moving the two names' latents, one
 off and one on, should carry the answer.
 
-The veto head offers a second way to pick a latent for each name. What that
-head adds to the acting name's logit is itself a number with a gradient. So
-for every prompt, clean and flipped, the script finds the latent at the
-acting name's position on which the head's write rests most, by size, and
-for each name takes the latent that comes out most often.
+The veto head offers a second way to pick a latent for each name. This is
+the head that reads the acting name's position from the last one and lowers
+the name it finds. What it adds to the acting name's logit is itself a
+number with a gradient. So for every prompt, clean and flipped, the script
+finds the latent at the acting name's position on which that number rests
+most, by size. For each name it takes the latent that comes out most often.
 
 | The two names' latents, moved for real | seed0: step 5's | the head's | seed1: step 5's | the head's |
 |---|---|---|---|---|
@@ -147,33 +152,35 @@ The head's latents are the same latent for six of the twelve names:
 | when Tom, Tim, Ben, Sam, Max or Jack acts | six different latents | six different latents |
 
 The six that share a latent are the six after which the model goes on with
-"She" (step 5). The shared latent fires on at least 90% of the prompts in
-which any of them acts. So where both names of a pair are of that kind, the
-head's "two latents" are one, and moving it carries nothing.
+"She" (step 5). From here on they are the "She" names, and the other six are
+the "He" names. The shared latent fires on at least 90% of the prompts in which any
+of the six acts. So where both names of a pair are "She" names, the head's
+"two latents" are one, and moving it carries nothing.
 
 [Step 8](08-limits.md) trains a second dictionary for each model and finds
-this table only in part: there the shared latent is the head's first
-choice for six and for five of the names, and the other six names have
-five and four latents between them.
+this table only in part. There the shared latent is the head's first choice
+for all six "She" names in seed0 and for five in seed1. The six "He" names
+have five and four latents between them.
 
-The other six latents are different latents, and in seed0 still mostly not
-latents for one name. By the test of firing on 90% of a name's prompts, seed0's
-latent for Tim also fires for Ben and Jack, the one for Max also for Jack,
-and the one for Jack for Tom and Ben. Only Tom's fires for Tom alone. In
-seed1 three do: Tim's, Sam's and Max's.
+The latents of the six "He" names are different ones, and in seed0 most of
+them are still not latents for one name. The test is again firing on 90% of
+a name's prompts. By it seed0's latent for Tim also fires for Ben and Jack,
+the one for Max also for Jack, and the one for Jack also for Tom and Ben.
+Only Tom's fires for Tom alone. In seed1 three do: Tim's, Sam's and Max's.
 
 How stable is the choice? A latent picked on four sentence patterns is the
 one the head rests on most in the fifth as often as in the four. For ten
 names in each model that is in 86% to 100% of the name's prompts in seed0
-and 97% to 100% in seed1, and for Ben and Jack in seed0 and Max and Jack in
-seed1 in 50% to 69%.
+and 97% to 100% in seed1. For Ben and Jack in seed0 and for Max and Jack in
+seed1 it is in 50% to 69%.
 
 ## Name or kind?
 
 The shared latent raises a question about step 4. There, the veto head
 "lowers the acting name" by 1.4 to 1.7 logits, measured against the mean of
 nine uninvolved names. Of those nine, three to five are of the acting
-name's kind, 4.1 on average, and the other 4.9 are of the other kind. So a
+name's kind, "She" or "He", 4.1 on average. The other 4.9 are of the other
+kind. So a
 head that lowered every name of that kind alike would score more than half
 as well on that measure as one that lowered the acting name alone.
 
@@ -186,8 +193,8 @@ the uninvolved names of the acting name's own kind:
 | to the acting name, against its own kind | −0.26 | −1.12 | −0.23 | −1.16 |
 | to its own kind, against the other kind | −1.40 | −1.19 | −1.80 | −1.07 |
 
-The first row is the second plus 0.55 times the third, since 4.9 of the
-nine are of the other kind.
+The first row is close to the second plus 0.55 times the third, since 4.9 of
+the nine are of the other kind.
 
 **Where one of the six "She" names acts, the head mostly lowers the kind.**
 Against other names of its kind the acting name goes down by 0.26 and 0.23
@@ -206,9 +213,9 @@ dictionary's side:
 | the acting name against its own kind | −0.03 | −0.02 |
 | its own kind against the other | +1.30 | +1.44 |
 
-That latent is a latent for the kind, as far as the head is concerned: off,
-it takes away most of the kind's lowering and leaves the name where it was
-among its kind.
+As far as the head is concerned, that latent is a latent for the kind.
+Switching it off takes away most of the kind's lowering, and leaves the name
+where it was among its kind.
 
 Step 4's sentence stands as a measurement and was too narrow as a
 description. On a prompt with one name of each kind, lowering the kind of
@@ -229,10 +236,11 @@ head that there lowers the kind and not the name.
 
 ## What the veto head rests on
 
-What the head adds to the acting name, against the nine as in step 4, what
-the gradient says it rests on at the acting name's position, and what is
-really lost when latents there are switched off. In logits, on clean
-prompts.
+The table takes the strong veto head of each model, head 0 of block 7 (7.0)
+and head 0 of block 8 (8.0). It gives what the head adds to the acting name,
+against the nine as in step 4. Then come what the gradient says this rests
+on at the acting name's position, and what is really lost when latents there
+are switched off. All in logits, on clean prompts.
 
 | | seed0, head 7.0 | seed1, head 8.0 |
 |---|---|---|
@@ -246,48 +254,49 @@ prompts.
 | really lost with all of them off | +0.74 | +0.88 |
 
 Most of what the head adds to the acting name is lost when the latents at
-that position are off, 91% of it in seed0 and 83% in seed1, and more than
-half of it with one latent, which the estimate has about right. For all
-latents together the estimate is low again, and for the other name it is
-far off, +0.16 against a real +0.74. That last figure is more than the head
-adds: with all latents off, what it writes for the other name turns
+that position are off: about nine tenths in seed0 and four fifths in seed1.
+More than half is lost with one latent, which the estimate has about right.
+For all latents together the estimate is low again. For the other name it is
+far off, +0.16 against a real +0.74 in seed0. That last figure is more than
+the head adds: with all latents off, what it writes for the other name turns
 negative.
 
-The −0.72 is a net figure. In seed0 the latents that the estimate counts
-against the acting name sum to −1.50 and those it counts for it to +0.78. The
+The −0.72 is a net figure. In seed0 the latents that by the estimate push
+the acting name down sum to −1.50, and those that push it up to +0.78. The
 gradient here holds the size of the final stream fixed, so that it is the
 gradient of the head's write alone.
 
 The other name's +0.42 is itself an average of two cases. Where the two
-names are of different kinds the head adds +1.02 to the other name, and
-where they are of the same kind it takes 0.30 off (+1.07 and −0.43 in
-seed1). The split is the kind effect seen from the other name. The average
-is not: a head that lowered only the kind of the acting name would add
-nothing to the other name on average, so about 0.4 logits are added beyond
-that.
+names are of different kinds the head adds +1.02 to the other name. Where
+they are of the same kind it takes 0.30 off. In seed1 the two are +1.07 and
+−0.43. The split is the kind effect seen from the other name. The average is
+not. A head that lowered only the kind of the acting name would on average
+add nothing to the other name, so the 0.4 logits come on top of that.
 
 ## The same in both models, and not
 
-The same: who acts is carried by what the dictionary rebuilds (0.94 and
-1.00); it is spread over many latents, eight per prompt for 0.69 and 0.85;
-here the estimate ranks latents well (0.95 and 0.99) and counts low; the
-veto head rests on one shared latent for the six names the model follows
-with "She"; and where one of those acts the head lowers the kind and hardly
-the name (−0.26 and −0.23 against its own kind). Not the same: one latent
-carries 0.17 in seed0 and 0.27 in seed1; step 5's latents carry 0.09 and
-0.40 where both names are followed by "He"; and the estimate of the rebuilt
-part is further off in seed0 (0.57 of 0.94) than in seed1 (0.82 of 1.00).
+The same in both: what the dictionary rebuilds carries who acts (0.94 and
+1.00). It is spread over many latents, eight per prompt for 0.69 and 0.85.
+Here the estimate ranks latents well (0.95 and 0.99) and counts low. The
+veto head rests on one shared latent for the six "She" names. Where one of
+those acts, the head lowers the kind and hardly the name (−0.26 and −0.23
+against its own kind).
+
+Not the same: one latent carries 0.17 in seed0 and 0.27 in seed1. Step 5's
+latents carry 0.09 and 0.40 where both names are "He" names. The estimate of
+the rebuilt part is further off in seed0 (0.57 of 0.94) than in seed1 (0.82
+of 1.00).
 
 [Step 8](08-limits.md#a-third-model-a-third-dictionary) runs this step on a
-third model. There the head with the largest share lowers a "She" name by
-0.76 against its own kind as well as lowering the kind, and a second veto
-head beside it lowers mostly the kind. How many of the six names share the
-first head's first choice depends on the dictionary: two, five and five
-over three of them.
+third model. There the head with the largest share lowers the kind, and also
+lowers a "She" name by 0.76 against its own kind. A second veto head beside
+it lowers mostly the kind. How many of the six names share the first head's
+first choice depends on the dictionary: two, five and five over three of
+them.
 
 ## What this does not show
 
-- **A circuit in latents.** This step looked at one place. A feature
+- **A circuit in latents.** This step looked at one place. A whole feature
   circuit would follow the latents from this position through the veto
   head to the answer, with a dictionary at each stage. Here only the first
   stage was opened, and it was not compact.
@@ -297,8 +306,8 @@ over three of them.
   the highest was looked at.
 - **How the dictionary would read a moved latent.** Moving a latent
   changes the stream. Encoding the changed stream again need not give the
-  latents that were set, so "this latent, moved" is a statement about the
-  vector and not about the dictionary's own reading of it.
+  latents that were set. So "this latent, moved" says something about the
+  vector, and nothing about how the dictionary itself would read it.
 - **How much of steps 3 and 4 is kind and how much name.** The kind
   measure was applied to the veto head's write on clean prompts only.
 
