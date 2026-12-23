@@ -440,22 +440,22 @@ L 648.72 197.66
   </g>
   <g id="legend_1">
    <g id="line2d_43">
-    <path d="M 154.77 237.08 
-L 163.27 237.08 
-L 171.77 237.08 
+    <path d="M 78.15 236.97 
+L 86.65 236.97 
+L 95.15 236.97 
 " style="fill: none; stroke: #0b6fb8; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="text_15">
-    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2328" x="178.57168" y="240.058281" transform="rotate(-0 178.57168 240.058281)">clean prompts, mean</text>
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2328" x="101.950156" y="239.949375" transform="rotate(-0 101.950156 239.949375)">clean prompts, mean</text>
    </g>
    <g id="line2d_44">
-    <path d="M 274.93 237.08 
-L 283.43 237.08 
-L 291.93 237.08 
+    <path d="M 198.31 236.97 
+L 206.81 236.97 
+L 215.31 236.97 
 " style="fill: none; stroke: #c8500a; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="text_16">
-    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2328" x="298.737773" y="240.058281" transform="rotate(-0 298.737773 240.058281)">flipped prompts, mean</text>
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2328" x="222.11625" y="239.949375" transform="rotate(-0 222.11625 239.949375)">flipped prompts, mean</text>
    </g>
    <g id="line2d_45">
     <defs>
@@ -472,11 +472,20 @@ z
 " style="stroke: #656d76"/>
     </defs>
     <g>
-     <use xlink:href="#mc23e76bc2d" x="408.330664" y="237.083281" style="fill: #656d76; stroke: #656d76"/>
+     <use xlink:href="#mc23e76bc2d" x="331.709141" y="236.974375" style="fill: #656d76; stroke: #656d76"/>
     </g>
    </g>
    <g id="text_17">
-    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2328" x="423.630664" y="240.058281" transform="rotate(-0 423.630664 240.058281)">one held-out pattern</text>
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2328" x="347.009141" y="239.949375" transform="rotate(-0 347.009141 239.949375)">one held-out pattern</text>
+   </g>
+   <g id="line2d_46">
+    <path d="M 440.08 236.97 
+L 448.58 236.97 
+L 457.08 236.97 
+" style="fill: none; stroke: #d0d7de; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8.5px; font-family: 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2328" x="463.886797" y="239.949375" transform="rotate(-0 463.886797 239.949375)">a guess among twelve names</text>
    </g>
   </g>
  </g>

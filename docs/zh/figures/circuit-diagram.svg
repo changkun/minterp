@@ -59,22 +59,22 @@ L 305.04 19.48
 " clip-path="url(#pf3e985220e)" style="fill: none; stroke: #d0d7de; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="patch_3">
-    <path d="M 123.78 183.26 
-Q 211.41 183.26 297.27 183.26 
+    <path d="M 123.78 184.85 
+Q 211.41 184.85 297.27 184.85 
 " clip-path="url(#pf3e985220e)" style="fill: none; stroke: #0b6fb8; stroke-width: 1.582396; stroke-linecap: round"/>
-    <path d="M 293.67 181.46 
-L 297.27 183.26 
-L 293.67 185.06 
+    <path d="M 293.67 183.05 
+L 297.27 184.85 
+L 293.67 186.65 
 z
 " clip-path="url(#pf3e985220e)" style="fill: #0b6fb8; stroke: #0b6fb8; stroke-width: 1.582396; stroke-linecap: round"/>
    </g>
    <g id="patch_4">
-    <path d="M 248.62 173.69 
-Q 273.83 173.69 297.00 173.69 
+    <path d="M 248.62 172.09 
+Q 273.83 172.09 297.00 172.09 
 " clip-path="url(#pf3e985220e)" style="fill: none; stroke: #c8500a; stroke-width: 1.822164; stroke-linecap: round"/>
-    <path d="M 293.40 171.89 
-L 297.00 173.69 
-L 293.40 175.49 
+    <path d="M 293.40 170.29 
+L 297.00 172.09 
+L 293.40 173.89 
 z
 " clip-path="url(#pf3e985220e)" style="fill: #c8500a; stroke: #c8500a; stroke-width: 1.822164; stroke-linecap: round"/>
    </g>
@@ -89,42 +89,42 @@ z
 " clip-path="url(#pf3e985220e)" style="fill: #656d76; stroke: #656d76; stroke-width: 3.682236; stroke-linecap: round"/>
    </g>
    <g id="patch_6">
-    <path d="M 248.62 76.91 
-Q 273.83 76.91 295.35 76.91 
+    <path d="M 248.62 78.50 
+Q 273.83 78.50 295.35 78.50 
 " clip-path="url(#pf3e985220e)" style="fill: none; stroke: #c8500a; stroke-width: 3.301096; stroke-linecap: round"/>
-    <path d="M 291.75 75.11 
-L 295.35 76.91 
-L 291.75 78.71 
+    <path d="M 291.75 76.70 
+L 295.35 78.50 
+L 291.75 80.30 
 z
 " clip-path="url(#pf3e985220e)" style="fill: #c8500a; stroke: #c8500a; stroke-width: 3.301096; stroke-linecap: round"/>
    </g>
    <g id="patch_7">
-    <path d="M 248.62 67.33 
-Q 273.83 67.33 295.08 67.33 
+    <path d="M 248.62 65.74 
+Q 273.83 65.74 295.08 65.74 
 " clip-path="url(#pf3e985220e)" style="fill: none; stroke: #c8500a; stroke-width: 3.537328; stroke-linecap: round"/>
-    <path d="M 291.48 65.53 
-L 295.08 67.33 
-L 291.48 69.13 
+    <path d="M 291.48 63.94 
+L 295.08 65.74 
+L 291.48 67.54 
 z
 " clip-path="url(#pf3e985220e)" style="fill: #c8500a; stroke: #c8500a; stroke-width: 3.537328; stroke-linecap: round"/>
    </g>
    <g id="patch_8">
-    <path d="M 123.78 50.32 
-Q 211.41 50.32 295.84 50.32 
+    <path d="M 123.78 51.91 
+Q 211.41 51.91 295.84 51.91 
 " clip-path="url(#pf3e985220e)" style="fill: none; stroke: #0b6fb8; stroke-width: 2.861408; stroke-linecap: round"/>
-    <path d="M 292.24 48.52 
-L 295.84 50.32 
-L 292.24 52.12 
+    <path d="M 292.24 50.11 
+L 295.84 51.91 
+L 292.24 53.71 
 z
 " clip-path="url(#pf3e985220e)" style="fill: #0b6fb8; stroke: #0b6fb8; stroke-width: 2.861408; stroke-linecap: round"/>
    </g>
    <g id="patch_9">
-    <path d="M 123.78 40.75 
-Q 211.41 40.75 295.96 40.75 
+    <path d="M 123.78 39.15 
+Q 211.41 39.15 295.96 39.15 
 " clip-path="url(#pf3e985220e)" style="fill: none; stroke: #0b6fb8; stroke-width: 2.754512; stroke-linecap: round"/>
-    <path d="M 292.36 38.95 
-L 295.96 40.75 
-L 292.36 42.55 
+    <path d="M 292.36 37.35 
+L 295.96 39.15 
+L 292.36 40.95 
 z
 " clip-path="url(#pf3e985220e)" style="fill: #0b6fb8; stroke: #0b6fb8; stroke-width: 2.754512; stroke-linecap: round"/>
    </g>
@@ -199,25 +199,25 @@ z
     </g>
    </g>
    <g id="text_10">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="211.415016" y="180.126766" transform="rotate(-0 211.415016 180.126766)">3.0  读取 0.29</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="211.415016" y="180.924398" transform="rotate(-0 211.415016 180.924398)">3.0  读取 0.29</text>
    </g>
    <g id="text_11">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="273.836182" y="170.555172" transform="rotate(-0 273.836182 170.555172)">3.2  读取 0.36</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="273.836182" y="168.162273" transform="rotate(-0 273.836182 168.162273)">3.2  读取 0.36</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="180.204434" y="148.753208" transform="rotate(-0 180.204434 148.753208)">4.2  读取 0.91</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="180.204434" y="147.955576" transform="rotate(-0 180.204434 147.955576)">4.2  读取 0.91</text>
    </g>
    <g id="text_13">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="273.836182" y="73.775724" transform="rotate(-0 273.836182 73.775724)">7.0  读取 0.79</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="273.836182" y="74.573357" transform="rotate(-0 273.836182 74.573357)">7.0  读取 0.79</text>
    </g>
    <g id="text_14">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="273.836182" y="64.20413" transform="rotate(-0 273.836182 64.20413)">7.1  读取 0.86</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="273.836182" y="61.811232" transform="rotate(-0 273.836182 61.811232)">7.1  读取 0.86</text>
    </g>
    <g id="text_15">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="211.415016" y="47.187964" transform="rotate(-0 211.415016 47.187964)">8.3  读取 0.67</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="211.415016" y="47.985596" transform="rotate(-0 211.415016 47.985596)">8.3  读取 0.67</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="211.415016" y="37.61637" transform="rotate(-0 211.415016 37.61637)">8.4  读取 0.63</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="211.415016" y="35.223471" transform="rotate(-0 211.415016 35.223471)">8.4  读取 0.63</text>
    </g>
    <g id="text_17">
     <text style="font-weight: 700; font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="27.272578" y="13.481719" transform="rotate(-0 27.272578 13.481719)">seed0，干净提示词：施动者是第一个名字</text>
@@ -259,22 +259,22 @@ L 620.63 19.48
 " clip-path="url(#pd8f3eda58b)" style="fill: none; stroke: #d0d7de; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="patch_11">
-    <path d="M 439.36 183.26 
-Q 526.99 183.26 612.96 183.26 
+    <path d="M 439.36 184.85 
+Q 526.99 184.85 612.96 184.85 
 " clip-path="url(#pd8f3eda58b)" style="fill: none; stroke: #0b6fb8; stroke-width: 1.490256; stroke-linecap: round"/>
-    <path d="M 609.36 181.46 
-L 612.96 183.26 
-L 609.36 185.06 
+    <path d="M 609.36 183.05 
+L 612.96 184.85 
+L 609.36 186.65 
 z
 " clip-path="url(#pd8f3eda58b)" style="fill: #0b6fb8; stroke: #0b6fb8; stroke-width: 1.490256; stroke-linecap: round"/>
    </g>
    <g id="patch_12">
-    <path d="M 564.20 173.69 
-Q 589.41 173.69 612.58 173.69 
+    <path d="M 564.20 172.09 
+Q 589.41 172.09 612.58 172.09 
 " clip-path="url(#pd8f3eda58b)" style="fill: none; stroke: #c8500a; stroke-width: 1.830596; stroke-linecap: round"/>
-    <path d="M 608.98 171.89 
-L 612.58 173.69 
-L 608.98 175.49 
+    <path d="M 608.98 170.29 
+L 612.58 172.09 
+L 608.98 173.89 
 z
 " clip-path="url(#pd8f3eda58b)" style="fill: #c8500a; stroke: #c8500a; stroke-width: 1.830596; stroke-linecap: round"/>
    </g>
@@ -289,32 +289,32 @@ z
 " clip-path="url(#pd8f3eda58b)" style="fill: #656d76; stroke: #656d76; stroke-width: 3.260976; stroke-linecap: round"/>
    </g>
    <g id="patch_14">
-    <path d="M 564.20 76.91 
-Q 589.41 76.91 610.78 76.91 
+    <path d="M 564.20 78.50 
+Q 589.41 78.50 610.78 78.50 
 " clip-path="url(#pd8f3eda58b)" style="fill: none; stroke: #c8500a; stroke-width: 3.436212; stroke-linecap: round"/>
-    <path d="M 607.18 75.11 
-L 610.78 76.91 
-L 607.18 78.71 
+    <path d="M 607.18 76.70 
+L 610.78 78.50 
+L 607.18 80.30 
 z
 " clip-path="url(#pd8f3eda58b)" style="fill: #c8500a; stroke: #c8500a; stroke-width: 3.436212; stroke-linecap: round"/>
    </g>
    <g id="patch_15">
-    <path d="M 564.20 67.33 
-Q 589.41 67.33 610.67 67.33 
+    <path d="M 564.20 65.74 
+Q 589.41 65.74 610.67 65.74 
 " clip-path="url(#pd8f3eda58b)" style="fill: none; stroke: #c8500a; stroke-width: 3.534472; stroke-linecap: round"/>
-    <path d="M 607.07 65.53 
-L 610.67 67.33 
-L 607.07 69.13 
+    <path d="M 607.07 63.94 
+L 610.67 65.74 
+L 607.07 67.54 
 z
 " clip-path="url(#pd8f3eda58b)" style="fill: #c8500a; stroke: #c8500a; stroke-width: 3.534472; stroke-linecap: round"/>
    </g>
    <g id="patch_16">
-    <path d="M 501.78 40.75 
-Q 558.20 40.75 612.46 40.75 
+    <path d="M 501.78 39.15 
+Q 558.20 39.15 612.46 39.15 
 " clip-path="url(#pd8f3eda58b)" style="fill: none; stroke: #0b6fb8; stroke-width: 1.938036; stroke-linecap: round"/>
-    <path d="M 608.86 38.95 
-L 612.46 40.75 
-L 608.86 42.55 
+    <path d="M 608.86 37.35 
+L 612.46 39.15 
+L 608.86 40.95 
 z
 " clip-path="url(#pd8f3eda58b)" style="fill: #0b6fb8; stroke: #0b6fb8; stroke-width: 1.938036; stroke-linecap: round"/>
    </g>
@@ -362,22 +362,22 @@ z
     </g>
    </g>
    <g id="text_18">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="526.998727" y="180.126766" transform="rotate(-0 526.998727 180.126766)">3.0  读取 0.26</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="526.998727" y="180.924398" transform="rotate(-0 526.998727 180.924398)">3.0  读取 0.26</text>
    </g>
    <g id="text_19">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="589.419893" y="170.555172" transform="rotate(-0 589.419893 170.555172)">3.2  读取 0.36</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="589.419893" y="168.162273" transform="rotate(-0 589.419893 168.162273)">3.2  读取 0.36</text>
    </g>
    <g id="text_20">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="464.577562" y="148.753208" transform="rotate(-0 464.577562 148.753208)">4.2  读取 0.78</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="464.577562" y="147.955576" transform="rotate(-0 464.577562 147.955576)">4.2  读取 0.78</text>
    </g>
    <g id="text_21">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="589.419893" y="73.775724" transform="rotate(-0 589.419893 73.775724)">7.0  读取 0.83</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="589.419893" y="74.573357" transform="rotate(-0 589.419893 74.573357)">7.0  读取 0.83</text>
    </g>
    <g id="text_22">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="589.419893" y="64.20413" transform="rotate(-0 589.419893 64.20413)">7.1  读取 0.86</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="589.419893" y="61.811232" transform="rotate(-0 589.419893 61.811232)">7.1  读取 0.86</text>
    </g>
    <g id="text_23">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="558.20931" y="37.61637" transform="rotate(-0 558.20931 37.61637)">8.4  读取 0.39</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="558.20931" y="35.223471" transform="rotate(-0 558.20931 35.223471)">8.4  读取 0.39</text>
    </g>
    <g id="text_24">
     <text style="font-weight: 700; font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="342.856289" y="13.481719" transform="rotate(-0 342.856289 13.481719)">seed0，翻转提示词：施动者是第二个名字</text>
@@ -459,12 +459,12 @@ z
 " clip-path="url(#pd3c96b8ab6)" style="fill: #0b6fb8; stroke: #0b6fb8; stroke-width: 3.515092; stroke-linecap: round"/>
    </g>
    <g id="patch_22">
-    <path d="M 248.62 306.56 
-Q 273.83 306.56 294.83 306.56 
+    <path d="M 248.62 309.75 
+Q 273.83 309.75 294.83 309.75 
 " clip-path="url(#pd3c96b8ab6)" style="fill: none; stroke: #c8500a; stroke-width: 3.767168; stroke-linecap: round"/>
-    <path d="M 291.23 304.76 
-L 294.83 306.56 
-L 291.23 308.36 
+    <path d="M 291.23 307.95 
+L 294.83 309.75 
+L 291.23 311.55 
 z
 " clip-path="url(#pd3c96b8ab6)" style="fill: #c8500a; stroke: #c8500a; stroke-width: 3.767168; stroke-linecap: round"/>
    </g>
@@ -479,12 +479,12 @@ z
 " clip-path="url(#pd3c96b8ab6)" style="fill: #c8500a; stroke: #c8500a; stroke-width: 3.68584; stroke-linecap: round"/>
    </g>
    <g id="patch_24">
-    <path d="M 186.20 287.42 
-Q 242.62 287.42 294.97 287.42 
+    <path d="M 186.20 284.23 
+Q 242.62 284.23 294.97 284.23 
 " clip-path="url(#pd3c96b8ab6)" style="fill: none; stroke: #0b6fb8; stroke-width: 3.639396; stroke-linecap: round"/>
-    <path d="M 291.37 285.62 
-L 294.97 287.42 
-L 291.37 289.22 
+    <path d="M 291.37 282.43 
+L 294.97 284.23 
+L 291.37 286.03 
 z
 " clip-path="url(#pd3c96b8ab6)" style="fill: #0b6fb8; stroke: #0b6fb8; stroke-width: 3.639396; stroke-linecap: round"/>
    </g>
@@ -577,25 +577,25 @@ z
     </g>
    </g>
    <g id="text_39">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="211.415016" y="453.387635" transform="rotate(-0 211.415016 453.387635)">2.0  读取 0.32</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="211.415016" y="452.590003" transform="rotate(-0 211.415016 452.590003)">2.0  读取 0.32</text>
    </g>
    <g id="text_40">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="180.204434" y="400.212115" transform="rotate(-0 180.204434 400.212115)">4.4  读取 0.85</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="180.204434" y="399.414482" transform="rotate(-0 180.204434 399.414482)">4.4  读取 0.85</text>
    </g>
    <g id="text_41">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="273.836182" y="347.036594" transform="rotate(-0 273.836182 347.036594)">6.0  读取 0.60</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="273.836182" y="346.238961" transform="rotate(-0 273.836182 346.238961)">6.0  读取 0.60</text>
    </g>
    <g id="text_42">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="211.415016" y="320.448833" transform="rotate(-0 211.415016 320.448833)">7.1  读取 0.86</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="211.415016" y="319.651201" transform="rotate(-0 211.415016 319.651201)">7.1  读取 0.86</text>
    </g>
    <g id="text_43">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="273.836182" y="303.432667" transform="rotate(-0 273.836182 303.432667)">8.0  读取 0.93</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="273.836182" y="305.825565" transform="rotate(-0 273.836182 305.825565)">8.0  读取 0.93</text>
    </g>
    <g id="text_44">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="273.836182" y="293.861073" transform="rotate(-0 273.836182 293.861073)">8.1  读取 0.91</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="273.836182" y="293.06344" transform="rotate(-0 273.836182 293.06344)">8.1  读取 0.91</text>
    </g>
    <g id="text_45">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="242.625599" y="284.289479" transform="rotate(-0 242.625599 284.289479)">8.5  读取 0.89</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="242.625599" y="280.301315" transform="rotate(-0 242.625599 280.301315)">8.5  读取 0.89</text>
    </g>
    <g id="text_46">
     <text style="font-weight: 700; font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="27.272578" y="264.940625" transform="rotate(-0 27.272578 264.940625)">seed1，干净提示词：施动者是第一个名字</text>
@@ -677,12 +677,12 @@ z
 " clip-path="url(#pc70d718e0c)" style="fill: #0b6fb8; stroke: #0b6fb8; stroke-width: 3.106412; stroke-linecap: round"/>
    </g>
    <g id="patch_30">
-    <path d="M 564.20 306.56 
-Q 589.41 306.56 610.31 306.56 
+    <path d="M 564.20 309.75 
+Q 589.41 309.75 610.31 309.75 
 " clip-path="url(#pc70d718e0c)" style="fill: none; stroke: #c8500a; stroke-width: 3.858084; stroke-linecap: round"/>
-    <path d="M 606.71 304.76 
-L 610.31 306.56 
-L 606.71 308.36 
+    <path d="M 606.71 307.95 
+L 610.31 309.75 
+L 606.71 311.55 
 z
 " clip-path="url(#pc70d718e0c)" style="fill: #c8500a; stroke: #c8500a; stroke-width: 3.858084; stroke-linecap: round"/>
    </g>
@@ -697,12 +697,12 @@ z
 " clip-path="url(#pc70d718e0c)" style="fill: #c8500a; stroke: #c8500a; stroke-width: 3.73276; stroke-linecap: round"/>
    </g>
    <g id="patch_32">
-    <path d="M 501.78 287.42 
-Q 558.20 287.42 610.46 287.42 
+    <path d="M 501.78 284.23 
+Q 558.20 284.23 610.46 284.23 
 " clip-path="url(#pc70d718e0c)" style="fill: none; stroke: #0b6fb8; stroke-width: 3.723648; stroke-linecap: round"/>
-    <path d="M 606.86 285.62 
-L 610.46 287.42 
-L 606.86 289.22 
+    <path d="M 606.86 282.43 
+L 610.46 284.23 
+L 606.86 286.03 
 z
 " clip-path="url(#pc70d718e0c)" style="fill: #0b6fb8; stroke: #0b6fb8; stroke-width: 3.723648; stroke-linecap: round"/>
    </g>
@@ -768,25 +768,25 @@ z
     </g>
    </g>
    <g id="text_52">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="526.998727" y="453.387635" transform="rotate(-0 526.998727 453.387635)">2.0  读取 0.32</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="526.998727" y="452.590003" transform="rotate(-0 526.998727 452.590003)">2.0  读取 0.32</text>
    </g>
    <g id="text_53">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="464.577562" y="400.212115" transform="rotate(-0 464.577562 400.212115)">4.4  读取 0.79</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="464.577562" y="399.414482" transform="rotate(-0 464.577562 399.414482)">4.4  读取 0.79</text>
    </g>
    <g id="text_54">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="589.419893" y="347.036594" transform="rotate(-0 589.419893 347.036594)">6.0  读取 0.59</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="589.419893" y="346.238961" transform="rotate(-0 589.419893 346.238961)">6.0  读取 0.59</text>
    </g>
    <g id="text_55">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="526.998727" y="320.448833" transform="rotate(-0 526.998727 320.448833)">7.1  读取 0.74</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="526.998727" y="319.651201" transform="rotate(-0 526.998727 319.651201)">7.1  读取 0.74</text>
    </g>
    <g id="text_56">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="589.419893" y="303.432667" transform="rotate(-0 589.419893 303.432667)">8.0  读取 0.96</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="589.419893" y="305.825565" transform="rotate(-0 589.419893 305.825565)">8.0  读取 0.96</text>
    </g>
    <g id="text_57">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="589.419893" y="293.861073" transform="rotate(-0 589.419893 293.861073)">8.1  读取 0.92</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="589.419893" y="293.06344" transform="rotate(-0 589.419893 293.06344)">8.1  读取 0.92</text>
    </g>
    <g id="text_58">
-    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="558.20931" y="284.289479" transform="rotate(-0 558.20931 284.289479)">8.5  读取 0.92</text>
+    <text style="font-size: 7.5px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328" x="558.20931" y="280.301315" transform="rotate(-0 558.20931 280.301315)">8.5  读取 0.92</text>
    </g>
    <g id="text_59">
     <text style="font-weight: 700; font-size: 9px; font-family: 'Helvetica', 'Arial', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328" x="342.856289" y="264.940625" transform="rotate(-0 342.856289 264.940625)">seed1，翻转提示词：施动者是第二个名字</text>

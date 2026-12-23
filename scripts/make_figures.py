@@ -260,7 +260,9 @@ def probe_end():
     handles, names = axes[0].get_legend_handles_labels()
     handles.append(plt.Line2D([], [], marker="o", linestyle="", markersize=3.5, color=MUTED[0]))
     names.append("one held-out pattern")
-    fig.legend(handles, names, loc="lower center", ncol=5, bbox_to_anchor=(0.5, -0.1), columnspacing=1.2, handlelength=1.8)
+    handles.append(plt.Line2D([], [], color=RULE[0], linewidth=0.8))
+    names.append("a guess among twelve names")
+    fig.legend(handles, names, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.1), columnspacing=1.2, handlelength=1.8)
     fig.tight_layout()
     save(fig, "probe-end")
 
@@ -309,6 +311,8 @@ def probe_controls():
             percent(ax, len(run["names"]))
             depth_axis(ax, depth)
         row[0].set_ylabel("right, percent of test prompts")
+    axes[0][0].annotate("a guess among twelve names", (depth - 1, 100 / len(run["names"])), xytext=(0, 2), textcoords="offset points",
+                        ha="right", fontsize=8, color=MUTED[0])
     axes[0][0].legend(loc="upper left")
     axes[0][1].legend(loc="upper right", fontsize=7.5)
     fig.tight_layout(h_pad=1.6)
@@ -323,7 +327,7 @@ def cells(ax, grid, columns, rows, floor=0.03, top=None):
             v = grid[r, c]
             ax.add_patch(Rectangle((c - 0.5, r - 0.5), 1, 1, facecolor=(BLUE if v >= 0 else RED)[0], alpha=min(1, abs(v) / top) * 0.85, edgecolor="none"))
             if abs(v) >= floor:
-                ax.text(c, r, f"{v:.2f}", ha="center", va="center", fontsize=7.5, color=INK[0])
+                ax.text(c, r, f"{v:.2f}".replace("-", "−"), ha="center", va="center", fontsize=7.5, color=INK[0])
     ax.set_xlim(-0.5, grid.shape[1] - 0.5)
     ax.set_ylim(grid.shape[0] - 0.5, -0.5)
     ax.set_xticks(range(len(columns)), columns, fontsize=8)
@@ -430,10 +434,10 @@ def circuit_diagram():
                     read = {"S": [acting], "stop": ["A", "B"]}.get(source, [source])
                     color = (BLUE if np.mean([avg(lambda t, k=k: t["writes"][name(x)][version][k]) for k in read]) >= 0 else RED)[0]
                 mates = slot[x["block"]]
-                y = x["block"] + (mates.index(x["head"]) - (len(mates) - 1) / 2) * 0.36 - 0.08
+                y = x["block"] + (mates.index(x["head"]) - (len(mates) - 1) / 2) * 0.48 - 0.08
                 ax.add_patch(FancyArrowPatch((xs[source], y), (xs[x["acts at"]], y), arrowstyle="-|>", mutation_scale=9,
                                              linewidth=0.6 + 3.4 * looks[source], color=color, shrinkA=6, shrinkB=6))
-                ax.text((xs[source] + xs[x["acts at"]]) / 2, y + 0.07, f"{x['block']}.{x['head']}  reads {looks[source]:.2f}", ha="center", va="bottom", fontsize=7.5, color=INK[0])
+                ax.text((xs[source] + xs[x["acts at"]]) / 2, y + 0.10, f"{x['block']}.{x['head']}  reads {looks[source]:.2f}", ha="center", va="bottom", fontsize=7.5, color=INK[0])
             for k, x0 in xs.items():
                 ax.axvline(x0, color=RULE[0], linewidth=0.8, zorder=0)
             ax.set_xlim(-0.45, 4.45)
@@ -539,8 +543,10 @@ def sae_readers():
     handles, labels = axes[0].get_legend_handles_labels()
     handles.append(plt.Line2D([], [], marker="o", linestyle="", markersize=3.5, color=MUTED[0]))
     labels.append("one held-out pattern")
+    handles.append(plt.Line2D([], [], color=RULE[0], linewidth=0.8))
+    labels.append("a guess among twelve names")
     fig.tight_layout(w_pad=2.0)
-    fig.legend(handles, labels, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.1))
+    fig.legend(handles, labels, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.1))
     save(fig, "sae-readers")
 
 
@@ -605,7 +611,7 @@ def steer_who():
                 ax.fill_between(doses, by.min(0), by.max(0), color=color[0], alpha=0.13, linewidth=0)
                 ax.plot(doses, by.mean(0), color=color[0], linewidth=1.5, linestyle=style)
             ax.axhline(np.mean([t["plain"][level] for t in T]), color=MUTED[0], linewidth=0.8)
-            ax.annotate(says, (-2.0, np.mean([t["plain"][level] for t in T])), xytext=(0, 3), textcoords="offset points", fontsize=8, color=MUTED[0])
+            ax.annotate(says, (-1.6, np.mean([t["plain"][level] for t in T])), xytext=(0, 3), textcoords="offset points", fontsize=8, color=MUTED[0])
             zero(ax)
             ax.axvline(0, color=RULE[0], linewidth=0.8, zorder=0)
             if row == 0:
@@ -888,6 +894,7 @@ ZH = {
     "lens, clean prompts": "透镜，干净提示词",
     "lens, flipped prompts": "透镜，翻转提示词",
     "one held-out pattern": "一种留出句式",
+    "a guess among twelve names": "在十二个名字里随便猜",
     "due name right, percent of test prompts": "答对该出现的名字，占测试提示词的百分比",
     "stream after block": "该块之后的流",
     # probe-where
