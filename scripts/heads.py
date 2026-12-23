@@ -40,7 +40,7 @@ import json
 import torch
 
 from minterp import attention, patch, tasks
-from minterp.common import eot, load, save
+from minterp.common import eot, load, recorded, save
 from minterp.tap import Tap, head_writes
 
 parser = argparse.ArgumentParser()
@@ -53,7 +53,7 @@ n, H = model.cfg.n_layers, model.cfg.n_heads
 VERSIONS = ("clean", "flipped", "neutral")
 PLACES = ("first token", "A", "B", "stop", "S", "S+1", "end")
 
-with open(f"runs/patch/patch-{meta['name']}.json") as f:
+with open(recorded(f"runs/patch/patch-{meta['name']}.json")) as f:
     step3 = json.load(f)["templates"]
 carry = {s: torch.tensor([t["parts"]["carry"][s] for t in step3]).mean(0)[:, :H] for s in ("all", "S")}  # (blocks, heads)
 heads = [{

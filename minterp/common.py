@@ -81,6 +81,15 @@ def save(path, result):
     return path
 
 
+def recorded(path):
+    """Where to read the result of an earlier step: your own (see RESULTS) if there is one, else
+    the published record under runs/. A script that builds on your model then uses what the
+    earlier scripts found in your model."""
+    assert path.startswith("runs/")
+    own = os.path.join(RESULTS, path[len("runs/"):])
+    return own if os.path.exists(own) else path
+
+
 def rounded(t, digits=4):
     """A tensor as nested lists of rounded floats, for JSON."""
     return torch.as_tensor(t).detach().cpu().double().numpy().round(digits).tolist()  # to the CPU first: Apple's GPU has no float64

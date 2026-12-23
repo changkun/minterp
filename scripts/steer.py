@@ -84,7 +84,7 @@ import torch
 
 from minterp import probe, steer, tasks
 from minterp import sae as S
-from minterp.common import eot, load, rounded, save
+from minterp.common import eot, load, recorded, rounded, save
 from minterp.tap import Tap
 
 parser = argparse.ArgumentParser()
@@ -98,7 +98,7 @@ device = next(model.parameters()).device
 sae = S.load(S.path(meta["name"], args.block, args.dict), device)
 tag = f"-{args.dict}" if args.dict else ""  # the records of another dictionary are kept beside the first
 key = ("resid", args.block)
-with open(f"runs/features/features-{meta['name']}{tag}.json") as f:
+with open(recorded(f"runs/features/features-{meta['name']}{tag}.json")) as f:
     step6 = json.load(f)
 head_latent = {x["name"]: x["the head's latent"] for x in step6["names"]}
 # The latent the veto head rests on most for the "She" names: one for all six in the first dictionary. Another dictionary

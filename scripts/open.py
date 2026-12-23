@@ -36,7 +36,7 @@ import json
 import torch
 
 from minterp import steer, tasks
-from minterp.common import eot, load, rounded, save
+from minterp.common import eot, load, recorded, rounded, save
 from minterp.tap import Tap
 
 parser = argparse.ArgumentParser()
@@ -154,7 +154,7 @@ for p, batch in enumerate(batches):
     print(batch.template, f"clean {clean.mean():+.2f}, flipped {flipped.mean():+.2f}")
 result["depths"] = list(range(0, n + 1, 2))
 try:  # what step 3's patch at the acting name carries at the same depths, if that script has run on this model
-    with open(f"runs/patch/patch-{meta['name']}.json") as f:
+    with open(recorded(f"runs/patch/patch-{meta['name']}.json")) as f:
         travel = json.load(f)
     at = travel["travel groups"].index("S")
     result["the patch at the acting name, by depth"] = rounded(torch.tensor([[t["travel"]["break"][d][at] for d in result["depths"]] for t in travel["templates"]]).mean(0), 3)

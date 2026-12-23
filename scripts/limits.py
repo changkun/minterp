@@ -82,7 +82,7 @@ from minllm.data import load_tokens
 
 from minterp import sae as S
 from minterp import tasks
-from minterp.common import MINLLM, load, save
+from minterp.common import MINLLM, load, recorded, save
 from minterp.tap import Tap
 
 SEEDS, OPEN, TAG = ("seed0", "seed1"), "qwen", "s1"
@@ -91,7 +91,7 @@ KINDS = ("both She", "both He", "one of each")
 
 
 def record(folder, file, name, tag=""):
-    path = f"runs/{folder}/{file}-{name}{'-' + tag if tag else ''}.json"
+    path = recorded(f"runs/{folder}/{file}-{name}{'-' + tag if tag else ''}.json")
     if not os.path.exists(path):
         return None
     with open(path) as f:

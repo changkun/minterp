@@ -49,7 +49,7 @@ from minllm.data import load_tokens
 
 from minterp import match
 from minterp import sae as S
-from minterp.common import MINLLM, load, save
+from minterp.common import MINLLM, load, recorded, save
 from minterp.tap import Tap
 
 SEEDS = ("seed0", "seed1")
@@ -58,7 +58,7 @@ BLOCK = 4
 
 
 def record(folder, name, tag):
-    path = f"runs/{folder}/{folder}-{name}{'-' + tag if tag else ''}.json"
+    path = recorded(f"runs/{folder}/{folder}-{name}{'-' + tag if tag else ''}.json")
     if not os.path.exists(path):
         return None
     with open(path) as f:

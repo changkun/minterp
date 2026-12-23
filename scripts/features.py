@@ -37,7 +37,7 @@ import torch
 
 from minterp import attribute, tasks
 from minterp import sae as S
-from minterp.common import load, rounded, save
+from minterp.common import load, recorded, rounded, save
 from minterp.tap import Tap, head_writes
 
 parser = argparse.ArgumentParser()
@@ -53,10 +53,10 @@ n = model.cfg.n_layers
 sae = S.load(S.path(meta["name"], args.block, args.dict), device)
 tag = f"-{args.dict}" if args.dict else ""  # the records of another dictionary are kept beside the first
 key = ("resid", args.block)
-with open(f"runs/sae/sae-{meta['name']}{tag}.json") as f:
+with open(recorded(f"runs/sae/sae-{meta['name']}{tag}.json")) as f:
     step5 = json.load(f)["task"]
 name_latent = {row["name"]: row["latent"] for row in step5["names"]["acts"]}  # step 5's latent for each name as the one that acts
-with open(f"runs/circuit/circuit-{meta['name']}.json") as f:
+with open(recorded(f"runs/circuit/circuit-{meta['name']}.json")) as f:
     veto = max((h for h in json.load(f)["heads"] if h["acts at"] == "end"), key=lambda h: h["carry"])
 if args.head:  # the record of another head is kept beside the first, as that of another dictionary is
     veto = dict(zip(("block", "head"), map(int, args.head.split("."))))

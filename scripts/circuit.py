@@ -32,7 +32,7 @@ import json
 import torch
 
 from minterp import attention, patch, tasks
-from minterp.common import load, rounded, save
+from minterp.common import load, recorded, rounded, save
 from minterp.tap import Tap, head_writes
 
 parser = argparse.ArgumentParser()
@@ -46,9 +46,9 @@ n, H = model.cfg.n_layers, model.cfg.n_heads
 VERSIONS = ("clean", "flipped", "neutral")
 
 # The heads, from the records of steps 1 and 3.
-with open(f"runs/patch/patch-{meta['name']}.json") as f:
+with open(recorded(f"runs/patch/patch-{meta['name']}.json")) as f:
     step3 = json.load(f)["templates"]
-with open(f"runs/read/lens-{meta['name']}.json") as f:
+with open(recorded(f"runs/read/lens-{meta['name']}.json")) as f:
     step1 = json.load(f)["attribution"]
 carry = {s: torch.tensor([t["parts"]["carry"][s] for t in step3]).mean(0)[:, :H] for s in ("all", "last", "S")}  # (blocks, heads)
 wrote = torch.stack([torch.tensor(step1[v]["heads"]["mean"]) for v in VERSIONS]).abs().max(0).values

@@ -40,7 +40,7 @@ from minllm.data import load_tokens
 
 from minterp import probe, tasks
 from minterp import sae as S
-from minterp.common import MINLLM, eot, load, rounded, save
+from minterp.common import MINLLM, eot, load, recorded, rounded, save
 from minterp.tap import Tap, head_writes
 
 parser = argparse.ArgumentParser()
@@ -176,7 +176,7 @@ with torch.no_grad():
 kind = (after[:, she] > after[:, he]).cpu()  # (names,): True where the model goes on with " She"
 
 # The head of step 4 that is studied at the last position and carries most: 7.0 in seed0, 8.0 in seed1.
-with open(f"runs/circuit/circuit-{meta['name']}.json") as f:
+with open(recorded(f"runs/circuit/circuit-{meta['name']}.json")) as f:
     veto = max((h for h in json.load(f)["heads"] if h["acts at"] == "end"), key=lambda h: h["carry"])
 
 at_name = {x: [] for x in ("stream", "rebuilt", "missed", "averaged", "latents")}  # per pattern and version: (prompts, dim)
