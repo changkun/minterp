@@ -6,15 +6,18 @@ Tests: [`tests/test_probe.py`](../tests/test_probe.py),
 [`tests/test_probed.py`](../tests/test_probed.py) ·
 Results: [`runs/probe/`](../runs/probe/)
 
-[Step 1](01-read.md) read the stream with the model's own output matrix and
-ended on a doubt: where that reading shows nothing, the answer may still be
-there in another form. A probe can settle such a doubt in one direction. It
-is a reader trained for one place in the model, and if it can tell the
-answer from the stream there, the answer is there to be read.
+[Step 1](01-read.md) decoded the stream, the vector per token that every
+block adds to, with the model's own output matrix. It ended on a doubt:
+where that reading shows nothing, the answer may still be there in another
+form. A probe can settle such a doubt in one direction. It is a small
+classifier, called a reader in this note, trained on the stream at one
+place in the model. If it can tell from the numbers there that " Tom" is
+due, the answer is there to be read.
 
-This step asks where the name that is due can be read out. It then spends
-as much effort on what a reader's score does not mean, because a trained
-reader can be right for reasons that have nothing to do with the model.
+This step asks where the name that is due, the one expected next, can be
+read out. It then spends as much effort on what a reader's score does not
+mean. A trained reader can be right for reasons that have nothing to do
+with the model.
 
 ## A reader for one place
 
@@ -22,18 +25,23 @@ Alain and Bengio (2016) called them probes: linear classifiers on a
 network's intermediate layers, trained apart from the network itself.
 Theirs are trained with a cross-entropy loss.
 [`probe.py`](../minterp/probe.py) uses the plainest linear reader that
-gives the same weights on every run: a linear map from the stream to
-one-hot labels, fitted by least squares with a ridge penalty, which has a
+gives the same weights on every run. It maps the stream linearly to one-hot
+labels, 1 for the right name and 0 for every other. It is fitted by least
+squares with a ridge penalty, which keeps the weights small, and that has a
 closed form.
 
     W = (X'X + n * lam * I)^-1 X'Y        scores = X W + mean(Y)
 
-A place is a depth and a position. There are nine depths, after the
-embedding and after each block, and five positions named by their role in
-the prompt, since the sentence patterns differ in length: the first name
-(A), the second (B), the acting name (S), the token after it, and the last
-position. Each reader predicts one property of the prompt, a name out of
-twelve:
+X holds the stream, one row per prompt, and Y the labels. n is the number
+of rows and lam the strength of the penalty. The reader's answer is the
+name with the highest score.
+
+A place is a depth and a position. There are nine depths: after the
+embedding and after each block. The five positions are named by their role
+in the prompt, since the sentence patterns differ in length. They are the
+first name (A), the second (B), the acting name (S), the token after it,
+and the last position. Each reader predicts one property of the prompt, a
+name out of twelve:
 
 | Property | On a clean prompt | On a flipped prompt |
 |---|---|---|
@@ -42,26 +50,25 @@ twelve:
 | first | A | A |
 | second | B | B |
 
-Three choices decide what the scores mean.
-
 **What is held out.** A reader is fitted on four sentence patterns and
 tested on the fifth, each pattern in turn. It is also tested only on pairs
 of names it never saw together: 22 of the 66 pairs are kept out of
-training, in both orders. For each held-out pattern that makes 704
-training rows and 88 test rows, a row being one version of one prompt. A
-score in this note says how often a linear map gets the property right on a
-new sentence pattern and new pairs of names. The words "can be read" are
-shorthand for a high score of that kind, and the numbers are always given.
+training, in both orders. For each held-out pattern that makes 704 training
+rows and 88 test rows. A row is the clean or the flipped version of one
+prompt. A score in this note says how often a linear map gets the property
+right on a new sentence pattern and new pairs of names. The words "can be
+read" are shorthand for a high score of that kind, and the numbers are
+always given.
 
 **Scores by version.** Clean and flipped prompts are scored apart. A reader
 that always says "the second name" is right on every clean prompt and wrong
 on every flipped one, and step 1 found that lean in both models.
 
 **No tuning on the test rows.** The stream is standardized with the mean
-and spread of the training rows, because at the last position its size
-grows about seventy-fold with depth. The ridge strength is chosen among
-seven values from 0.001 to 1000 by leaving one training pattern out in
-turn. A first run used a grid that stopped at 10 and chose 10 nearly
+and standard deviation of the training rows, because at the last position
+its size grows about seventy-fold with depth. The ridge strength is chosen
+among seven values from 0.001 to 1000 by leaving one training pattern out
+in turn. A first run used a grid that stopped at 10 and chose 10 nearly
 everywhere at the last position, so the grid was lengthened before any
 number here was taken. The left-out pattern holds the same pairs as the
 rest of the training rows, so the strength is tuned for a new pattern and
@@ -75,9 +82,8 @@ uv run scripts/probe.py --model seed1
 ## Two checks that come free
 
 The task offers two places where the best possible score is known in
-advance. A reader that beats it is not reading what it is thought to read:
-a wrong position, labels shifted against the rows, or a stream that depends
-on later tokens.
+advance. A reader that beats it points to a bug: a wrong position, labels
+shifted against the rows, or a stream that depends on later tokens.
 
 - After the embedding, the stream at the last position is the token " to"
   in every prompt. With nothing to go on, a reader names the commonest name
@@ -91,14 +97,17 @@ on later tokens.
   on every clean prompt and right on every flipped one: the reader says the
   name it stands on.
 
-A blind guess among twelve names is right 8% of the time, but that is not
-the floor everywhere. The split leaves some names more often in training
-than in testing, and at a place that holds one name only, the reader names
-a partner it has seen with that name, which by construction is never the
+A blind guess among twelve names is right 8% of the time, but a reader can
+score lower. The split leaves some names more often in training than in
+testing. And at a place that holds one name only, the reader names a
+partner it has seen with that name. By construction, that is never the
 partner in a test pair. That is why the acting name after the embedding
 scores 0% below.
 
 ## Where the due name can be read
+
+The figure covers all 45 places. Each cell is the worse of the two
+versions.
 
 ![The due name read out at five positions and nine depths: percent of test prompts right, the worse of the two versions, for both models](figures/probe-where.svg)
 
@@ -131,16 +140,20 @@ from 48% to 95% in seed1.
 **Seed1's clean rows show why the versions are scored apart.** After block
 2 the reader at the last position is right on 70% of the clean rows and 10%
 of the flipped ones. That is what a reader of the second name would score,
-since the second name is the due name on a clean prompt only, and the
-reader trained for the second name does score 69% and 74% at that place.
-Pooled, the same numbers would show 40%, which describes neither version.
+since the second name is the due name on a clean prompt only. The reader
+trained for the second name does score 69% and 74% at that place. Pooled,
+the same numbers would show 40%, which describes neither version.
 
 ## The reader against the lens
 
-![The due name at the last position by depth: the trained reader, with one dot per held-out pattern, and the lens of step 1, on clean and flipped prompts, for both models](figures/probe-end.svg)
+The lens of step 1 needs no training: it decodes the stream with the
+model's own output matrix. In the figure, the grey line is a blind guess,
+8%.
 
-On the same test rows, how often does the lens of step 1 rank the due name
-first among the twelve?
+![The due name at the last position by depth, on clean and flipped prompts, for both models: the trained reader, one dot per held-out pattern, and the lens](figures/probe-end.svg)
+
+On the same test rows, how often does the lens rank the due name first
+among the twelve?
 
 | Last position | emb | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -150,13 +163,13 @@ first among the twelve?
 | seed1, lens, flipped | 9 | 9 | 7 | 9 | 11 | 12 | 10 | 8 | 70 |
 
 On new pairs this reader finds no more at the last position than the lens
-did. Before the last block there are 28 comparisons, two models by two
-versions by seven depths. The reader is ahead of the lens in 13 of them and
-behind in 15, and on average it is 1.4 points behind in seed0 and 2.2 in
-seed1. That narrows the doubt step 1 ended on. It does not remove it: this
-is one kind of reader under one rule, and after the final block, where the
-answer is known to be there, it is still slightly behind the lens in all
-four rows.
+did. Before the last block there are 28 comparisons: two models, two
+versions, and the seven depths after blocks 1 to 7. The reader is ahead of
+the lens in 13 of them and behind in 15. On average it is 1.4 points behind
+in seed0 and 2.2 in seed1. That narrows the doubt step 1 ended on. It does
+not remove it, because this is one kind of reader under one rule. After the
+final block, where the answer is known to be there, it is still behind the
+lens in all four rows, by up to 5 points.
 
 This also sharpens step 1. There, the logit difference between the two
 names had moved well away from zero after block 7 of seed0. Here, at that
@@ -176,11 +189,11 @@ block, and not the same one in the two models:
 
 In seed0 the acting name is read best after block 3, and in seed1 the
 second name after blocks 2 and 7. Step 1 saw writes into the logit
-difference at the same blocks: in seed0 a first step at block 3, partly a
-response to the acting name, and in seed1 a lean to the second name at
-blocks 2 and 7. A name that can be read and a logit difference that moves
-are different measurements, so that they line up is this note's reading and
-no more.
+difference at the same blocks. In seed0 it was a first step at block 3,
+partly a response to the acting name. In seed1 it was a lean to the second
+name at blocks 2 and 7. A name that can be read and a logit difference that
+moves are different measurements, so that they line up is this note's
+reading and no more.
 
 ## What a score does not mean
 
@@ -201,25 +214,26 @@ patterns here, so it trains on 176 rows.
 So a linear map can produce the due name from the three identities when
 each comes in a code of its own. A score of 95% at the acting name
 therefore does not show that the model has worked out the due name there.
-It may show only that the stream holds the three ingredients. This is the
-question Hewitt and Liang (2019) put to probes of language models: does a
-high score mean that the representation encodes the structure, "or just
-that the probe has learned the linguistic task?"
+It may show only that the stream holds the three ingredients. Hewitt and
+Liang (2019) put this question to probes of language models. Does a high
+score mean that the representation encodes the structure, "or just that the
+probe has learned the linguistic task?"
 
 ### The reader may be remembering
 
-Hewitt and Liang's test is a control task: give every word type a random
-output, the same wherever the word occurs, and see how well the probe
-learns it. A probe that scores well on the control is remembering its
-training data. They call the gap between the score on the real task and the
-score on the control the probe's selectivity.
+Hewitt and Liang's test is a control task: give every word a random output,
+the same wherever the word occurs, and see how well the probe learns it. A
+probe that scores well on the control is remembering its training data.
+They call the gap between the score on the real task and the score on the
+control the probe's selectivity.
 
-The control here is a random name drawn once for every ordered pair of
-names. It is a function of the pair and of nothing else, so a reader can
-only get it right for pairs it was trained on. It is scored under a second
-rule, where the test pattern is still new and the pairs are not.
+The control here is a made-up label, a random name drawn once for every
+ordered pair of names. It depends on the pair and on nothing else, so a
+reader can only get it right for pairs it was trained on. It is scored
+under a second rule as well, where the test pattern is still new and the
+pairs are not.
 
-![What a reader scores on pairs it trained on and on new pairs, for both models: the due name at the acting name (the worse version), and a made-up label at three positions](figures/probe-controls.svg)
+![Reader scores on trained and on new pairs, for both models: the due name at the acting name (the worse version), and a made-up label at three positions](figures/probe-controls.svg)
 
 | Made-up label, percent right | seed0 | seed1 |
 |---|---|---|
@@ -229,21 +243,21 @@ rule, where the test pattern is still new and the pairs are not.
 | at the last position, pairs it trained on, by depth | 14 to 24 | 14 to 26 |
 | at any of the 45 places, new pairs | 5 to 15 | 5 to 14 |
 
-At the second name, a reader tested on pairs it has seen gets a label right
-that it could only have remembered, far more often than a constant guess
-would. At the last position it barely does.
+At the second name, a reader tested on pairs it has seen gets the made-up
+label right far more often than a constant guess would. It can only have
+remembered it. At the last position it barely beats the constant guess.
 
 The real property is inflated in the same way where the pairs can be
 remembered. At the acting name after block 2, the due name is read at 53%
-and 60% in seed0 on pairs the reader trained on, against 11% on new pairs,
-and at 79% and 69% in seed1, against 60% and 45%. After block 4 of seed0
-the two rules agree within three points. The two rules also differ in how
-many rows they train on, 1,056 against 704, so not all of the gap is
+and 60% in seed0 on pairs the reader trained on, against 11% on new pairs.
+In seed1 it is read at 79% and 69%, against 60% and 45%. After block 4 of
+seed0 the two rules agree within three points. The two rules also differ in
+how many rows they train on, 1,056 against 704, so the gap may not all be
 memory.
 
-Every number outside this section is from new pairs. There the made-up
-label is read at 5% to 15% across all places, around the 11% that always
-naming the commonest label gives.
+Outside this section a number is from new pairs, unless the text says
+otherwise. On new pairs the made-up label is read at 5% to 15% across all
+places, around the 11% that always naming the commonest label gives.
 
 ### Readable is not used
 
@@ -257,12 +271,14 @@ kind of test, changing the stream and watching the answer, is step 3.
 ## The same in both models, and not
 
 The same, with both versions asked: the due name is read well at the acting
-name by block 4 and at the last position only after block 8; on new pairs
-the trained reader finds no more at the last position than the lens; and a
+name by block 4, and at the last position only after block 8. On new pairs
+the trained reader finds no more at the last position than the lens. And a
 reader tested on pairs it trained on scores far above a constant guess on a
-made-up label at the second name. Not the same: what else is read at the
-last position before the final block. In seed0 it is the acting name, best
-after block 3. In seed1 it is the second name, after blocks 2 and 7.
+made-up label at the second name.
+
+Not the same: what else is read at the last position before the final
+block. In seed0 it is the acting name, best after block 3. In seed1 it is
+the second name, after blocks 2 and 7.
 
 ## What this does not show
 
@@ -274,20 +290,20 @@ after block 3. In seed1 it is the second name, after blocks 2 and 7.
 - **That nothing is there where the reader fails.** The reader is linear,
   fitted by least squares on 704 rows, and has to carry over to a new
   sentence pattern and to new pairs. A property may be in the stream in a
-  form that such a reader misses. On pairs it trained on, the same reader is
-  ahead of the lens at the last position in 20 of the 28 comparisons, which
-  may be memory and may be something a better reader would find.
+  form that such a reader misses. On pairs it trained on, the same reader
+  is ahead of the lens at the last position in 20 of the 28 comparisons.
+  That may be memory, or something a better reader would find.
 
 Step 3 starts from the first point: put a piece of one prompt's stream into
 another prompt's run, and see whether the answer follows.
 
 ## Exercises
 
-1. The results hold `composite`: the due name read by adding the scores of
-   the readers for the first and the second name and subtracting those for
-   the acting name, with no reader trained on the due name. At the acting
-   name after block 4 of seed0 it scores well below the trained reader.
-   What would you conclude from the gap, and what not?
+1. The results hold `composite`, a way to read the due name with no reader
+   trained on it. It adds the scores of the readers for the first and the
+   second name and subtracts those for the acting name. At the acting name
+   after block 4 of seed0 it scores well below the trained reader. What
+   would you conclude from the gap, and what not?
 2. Replace least squares by logistic regression. Do the scores at the
    acting name after block 4 change? What do you have to fix so that two
    runs agree?

@@ -240,7 +240,7 @@ prompt's three.
 Taking the other name out of this position moves the mean logit difference
 towards zero by 0.55 to 0.72 logits. That is what the other name at this
 position is worth to the mean answer. It fits step 3, where this position
-carried a tenth to a seventh of a name. Against that scale, the rebuilt
+carried 0.10 to 0.15 of a name. Against that scale, the rebuilt
 stream moves the mean by less than 0.1. The means hide some movement. With
 the rebuilt stream a single prompt moves by 0.24 to 0.38 on average, a third
 to three fifths of what it moves when the name is taken out. And the veto
