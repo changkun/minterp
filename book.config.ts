@@ -30,9 +30,9 @@ export default defineBook({
         name: "AI 安全",
         items: [
           { label: "1", title: "Scalable Oversight 入门", url: "https://changkun.de/scalable-oversight/" },
-          { label: "2", title: "AI Alignment", url: "https://changkun.de/alignbook/" },
+          { label: "2", title: "AI 对齐", url: "https://changkun.de/alignbook/zh/" },
           { label: "3", title: "动手学可解释性", current: true },
-          { label: "+", title: "A Language Model from Scratch", url: "https://changkun.de/minllm/" },
+          { label: "+", title: "从零实现语言模型", url: "https://changkun.de/minllm/zh/" },
         ],
       },
     },
