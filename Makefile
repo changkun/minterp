@@ -14,6 +14,11 @@ node_modules: package.json
 dev: node_modules
 	npm run dev
 
+# The link-preview images, drawn again after a change of cover or title.
+og: node_modules
+	$(BOOKKIT) og-image en
+	$(BOOKKIT) og-image zh
+
 # A copy of the last commit, with the installed engine linked in.
 snapshot: node_modules
 	rm -rf $(SNAPSHOT) && mkdir -p $(SNAPSHOT)
@@ -36,4 +41,4 @@ deploy: check
 	rsync -az --delete _site/ $(HOST):$(DEST)
 	@echo "published to https://changkun.de/minterp/"
 
-.PHONY: dev snapshot site check deploy
+.PHONY: dev og snapshot site check deploy

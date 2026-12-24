@@ -24,6 +24,7 @@ export default defineBook({
       home: "README.zh.md",
       title: "动手学可解释性",
       subtitle: "拆解一个自己训练的语言模型",
+      author: "欧长坤",
       // The series as a Chinese page names it. A book that has no Chinese edition yet
       // keeps its English name and address.
       series: {
@@ -37,6 +38,11 @@ export default defineBook({
       },
     },
   },
+  // The picture a shared link shows, og-en.png and og-zh.png in site/, drawn from the
+  // cover by `make og`.
+  cover: "site/cover.ts",
+  assets: "site",
+  ogCss: { en: ".title { text-wrap: balance }" },
   // Rules for the Chinese pages, added to the engine's stylesheet.
   css: ["site/zh.css"],
   // A link from a note to a file of this repository becomes a page showing the
